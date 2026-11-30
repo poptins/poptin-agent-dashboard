@@ -2,7 +2,7 @@
 // Refresh this file from repository issues, run state, and workflow schedules.
 window.AGENT_DATA = {
   source: "poptins/poptin-agents",
-  lastUpdated: "2026-11-29T00:38:25.496Z",
+  lastUpdated: "2026-11-30T08:30:20.438Z",
   agents: [
     {
       id: "seo",
@@ -17,6 +17,32 @@ window.AGENT_DATA = {
       cadence: "Every 4-5 days + on demand",
       priority: "High",
       activities: [
+        {
+          type: "past",
+          status: "Published",
+          taskType: "publication",
+          title: "Published Poptin article",
+          detail: "Published “Exit-Intent Technology: How it Works and How Exit Popup Can Grow Your Business” as a Poptin article.",
+          date: "2026-11-29T10:56:07Z",
+          url: "https://www.poptin.com/blog/exit-intent-technology-can-grow-business/",
+          assetLabel: "View Poptin blog post",
+          wordpressPostId: 677,
+          publicationTaskId: "poptin-wordpress-677",
+          publicationSource: "poptin"
+        },
+        {
+          type: "past",
+          status: "Published",
+          taskType: "publication",
+          title: "Published Poptin article",
+          detail: "Published “How Do Exit-Intent Popups Work on Mobile?” as a Poptin article.",
+          date: "2026-11-29T06:24:45Z",
+          url: "https://www.poptin.com/blog/how-exit-intent-popups-work-on-mobile/",
+          assetLabel: "View Poptin blog post",
+          wordpressPostId: 18347,
+          publicationTaskId: "poptin-wordpress-18347",
+          publicationSource: "poptin"
+        },
         {
           type: "past",
           status: "Published",
@@ -1391,6 +1417,19 @@ window.AGENT_DATA = {
       cadence: "Weekly, Sundays at 09:00 IDT",
       priority: "Medium",
       activities: [
+        {
+          type: "past",
+          status: "Published",
+          taskType: "publication",
+          title: "Published Poptin Academy guide",
+          detail: "Published “Turn More Interested Visitors Into Registrants With a Low-Friction Popup Funnel” as a Poptin Academy guide.",
+          date: "2026-11-29T14:46:38Z",
+          url: "https://www.poptin.com/academy/guides/turn-more-interested-visitors-into-registrants-with-a-low-friction-popup-funnel/",
+          assetLabel: "View Academy guide",
+          wordpressPostId: 461663,
+          publicationTaskId: "poptin academy-wordpress-461663",
+          publicationSource: "poptin academy"
+        },
         {
           type: "past",
           status: "Published",
