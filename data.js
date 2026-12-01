@@ -2,7 +2,7 @@
 // Refresh this file from repository issues, run state, and workflow schedules.
 window.AGENT_DATA = {
   source: "poptins/poptin-agents",
-  lastUpdated: "2026-11-30T08:30:20.438Z",
+  lastUpdated: "2026-12-01T11:50:08.364Z",
   agents: [
     {
       id: "seo",
@@ -17,6 +17,32 @@ window.AGENT_DATA = {
       cadence: "Every 4-5 days + on demand",
       priority: "High",
       activities: [
+        {
+          type: "past",
+          status: "Published",
+          taskType: "publication",
+          title: "Published Poptin article",
+          detail: "Published “What’s New in Poptin: November 2026 Product Updates” as a Poptin article.",
+          date: "2026-12-01T07:08:21Z",
+          url: "https://www.poptin.com/blog/poptin-product-updates-november-2026/",
+          assetLabel: "View Poptin blog post",
+          wordpressPostId: 18365,
+          publicationTaskId: "poptin-wordpress-18365",
+          publicationSource: "poptin"
+        },
+        {
+          type: "past",
+          status: "Published",
+          taskType: "publication",
+          title: "Published Poptin article",
+          detail: "Published “Gift Card Popups and Emails: How Ecommerce Stores Can Capture Last-Minute Holiday Revenue After Shipping Cutoffs” as a Poptin article.",
+          date: "2026-11-30T07:00:00Z",
+          url: "https://www.poptin.com/blog/gift-card-popups-holiday-revenue-after-shipping-cutoffs/",
+          assetLabel: "View Poptin blog post",
+          wordpressPostId: 18357,
+          publicationTaskId: "poptin-wordpress-18357",
+          publicationSource: "poptin"
+        },
         {
           type: "past",
           status: "Published",
