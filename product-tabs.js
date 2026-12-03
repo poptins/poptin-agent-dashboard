@@ -24,6 +24,19 @@
           status: "Published",
           taskType: "publication",
           title: "Published Chatway article",
+          detail: "Published “New in Chatway: Real-Time MCP Events and File Knowledge Sources for AI Support” as a Chatway article.",
+          date: "2026-12-03T09:10:21Z",
+          url: "https://chatway.app/blog/chatway-mcp-events-file-knowledge-sources-ai-support",
+          assetLabel: "View Chatway blog post",
+          wordpressPostId: 7519,
+          publicationTaskId: "chatway-wordpress-7519",
+          publicationSource: "chatway"
+        },
+        {
+          type: "past",
+          status: "Published",
+          taskType: "publication",
+          title: "Published Chatway article",
           detail: "Published “How to Manage Customer Support with Codex and Chatway” as a Chatway article.",
           date: "2026-12-01T08:00:00Z",
           url: "https://chatway.app/blog/how-to-manage-customer-support-with-codex-and-chatway",
@@ -1114,6 +1127,19 @@
           cadence: "Every 4-5 days + on demand",
           priority: "High",
           activities: [
+        {
+          type: "past",
+          status: "Published",
+          taskType: "publication",
+          title: "Published Chaty article",
+          detail: "Published “Click-to-Chat Website Engagement: How to Turn More Visitors Into Conversations and Leads” as a Chaty article.",
+          date: "2026-12-03T07:22:20Z",
+          url: "https://chaty.app/blog/click-to-chat-website-engagement-conversations-leads-4/",
+          assetLabel: "View Chaty blog post",
+          wordpressPostId: 6236,
+          publicationTaskId: "chaty-wordpress-6236",
+          publicationSource: "chaty"
+        },
         {
           type: "past",
           status: "Published",
@@ -3187,6 +3213,19 @@
           owner: "Premio Content & SEO", cadence: "Every 4-5 days + on demand", priority: "High",
           instructions: ["Analyze Premio Search Console queries, page performance, CTR, position, and content gaps before choosing a non-duplicate topic.","Research relevant Premio Help Center pages and treat them as the primary source for product setup, features, integrations, limitations, and troubleshooting.","Add natural links to verified Help Center pages when relevant, and never invent Help Center URLs or unsupported product claims.","Write an original 2,000-3,000 word SEO, GEO, and AEO article using trustworthy non-competitor sources.","Use descriptive HTML links only, remove utm_source=openai, and block raw URLs or visible Markdown links.","Choose one existing WordPress category and attach 3-6 relevant tags.","Add an answer summary, 4-6 key takeaways, and direct FAQ answers.","Audit the complete rendered article before and after publishing."],
           activities: [
+        {
+          type: "past",
+          status: "Published",
+          taskType: "publication",
+          title: "Published Premio article",
+          detail: "Published “WordPress Contact Form Email Notifications: Build a Reliable Lead Delivery Workflow” as a Premio article.",
+          date: "2026-12-03T04:28:31Z",
+          url: "https://premio.io/blog/wordpress-contact-form-email-notifications-reliable-lead-delivery/",
+          assetLabel: "View Premio blog post",
+          wordpressPostId: 23853,
+          publicationTaskId: "premio-wordpress-23853",
+          publicationSource: "premio"
+        },
         {
           type: "past",
           status: "Published",
