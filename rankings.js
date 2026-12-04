@@ -1,6 +1,7 @@
 (() => {
   "use strict";
 
+  const publicSearchKeywords = ["pop up","pop ups","popup","popups","exit intent","exit pop up","email","newsletter","newsletters","spin the wheel","email pop up","email popup","email marketing","email campaigns","email automation","email campaign builder","embedded forms","Shopify email marketing","WooCommerce email marketing","welcome email automation","email segmentation","promotional email campaigns","email signup form","email capture tool","lead generation","email A/B testing","popup generator","website popup builder","exit intent popup","lead capture popup","Shopify popup builder","WordPress popup builder","Wix popup builder","WooCommerce popups","Wix","Poptin","Popup Maker","Popup Builder","conversion rate optimization","welcome email"];
   const connectors = [
     {
       id: "claude-poptin-directory",
@@ -8,8 +9,18 @@
       name: "Poptin - Email Marketing & Pop Ups · Claude connector",
       listing: "https://claude.ai/directory/poptin-email-marketing-pop-ups",
       keywordSource: "https://claude.ai/directory",
-      keywords: ["pop up","pop ups","popup","popups","exit intent","exit pop up","email","newsletter","newsletters","spin the wheel","email pop up","email popup","email marketing","email campaigns","email automation","email campaign builder","embedded forms","Shopify email marketing","WooCommerce email marketing","welcome email automation","customer reactivation emails","email segmentation","email subscriber management","promotional email campaigns","email signup form","email capture tool","lead generation","email A/B testing","popup generator","website popup builder","exit intent popup","lead capture popup","Shopify popup builder","WordPress popup builder","Wix popup builder","WooCommerce popups","Wix","Poptin","Popup Maker","Popup Builder","conversion rate optimization","welcome email"],
+      keywords: publicSearchKeywords,
       source: "Public Claude Directory search, signed out, default results. These are positions for the Poptin connector, not the separate Claude plugin or Claude’s overall directory rank.",
+      start: "2026-12-04",
+    },
+    {
+      id: "chatgpt-poptin",
+      primaryKeywordCount: 15,
+      name: "Poptin Email Marketing · ChatGPT plugin",
+      listing: "https://chatgpt.com/plugins/plugin_asdk_app_6af4987925088191b9b1d0e197b5476c",
+      keywordSource: "https://chatgpt.com/plugins",
+      keywords: publicSearchKeywords,
+      source: "Public ChatGPT Plugins directory search, signed out. This is the position of the exact Poptin plugin in each search, not an overall popularity ranking.",
       start: "2026-12-04",
     },
     {
@@ -86,11 +97,11 @@
     const sortDay = sortMode !== "original" && [...days].reverse().find(day =>
       day >= connector.start && terms.some(keyword => {
         const value = observation(connector, day, keyword);
-        return isRank(value) || value === "outside";
+        return isRank(value) || value === "outside" || value === "absent";
       })
     );
     if (sortDay) {
-      const weight = value => isRank(value) ? (sortMode === "worst" ? -value : value) : value === "outside" ? 51 : 52;
+      const weight = value => isRank(value) ? (sortMode === "worst" ? -value : value) : value === "outside" || value === "absent" ? 51 : 52;
       for (const group of groups) group.sort((a, b) => weight(observation(connector, sortDay, a)) - weight(observation(connector, sortDay, b)));
     }
     id("rankingsSortDate").textContent = sortMode === "original" ? "" : sortDay
@@ -122,12 +133,13 @@
         const rank = observation(connector, day, keyword);
         const found = !before && isRank(rank);
         const outside = !before && rank === "outside";
-        const label = before ? "Before tracking began" : found ? "Rank " + rank : outside ? "Not in first 50" : "Not measured";
-        const cell = element("td", found ? "#" + rank : outside ? "50+" : "—");
-        cell.dataset.status = before ? "before" : found ? "ranked" : outside ? "outside" : "missing";
+        const absent = !before && rank === "absent";
+        const label = before ? "Before tracking began" : found ? "Rank " + rank : outside ? "Not in first 50" : absent ? "Not found in the returned results" : "Not measured";
+        const cell = element("td", found ? "#" + rank : outside ? "50+" : absent ? "Not found" : "—");
+        cell.dataset.status = before ? "before" : found ? "ranked" : outside || absent ? "outside" : "missing";
         cell.title = label;
         cell.setAttribute("aria-label", label);
-        if (day === today && (found || outside)) recorded++;
+        if (day === today && (found || outside || absent)) recorded++;
         row.append(cell);
       }
       return row;
@@ -136,9 +148,9 @@
     id("rankingsAdditionalRows").replaceChildren(...groups[1].map(renderRow));
     id("rankingsListing").href = connector.listing;
     id("rankingsKeywords").href = connector.keywordSource;
-    id("rankingsKeywords").textContent = connector.id === "claude-poptin-directory" ? "Search source" : "Keyword source";
+    id("rankingsKeywords").textContent = connector.primaryKeywordCount ? "Search source" : "Keyword source";
     id("rankingsSource").textContent = connector.source + " Tracking window begins " + connector.start + ".";
-    id("rankingsCoverage").textContent = recorded + " of " + terms.length + " searches measured today. 50+ means not in the first 50 results; — means no observation.";
+    id("rankingsCoverage").textContent = recorded + " of " + terms.length + " searches measured today. 50+ means not in the first 50 results; Not found means absent from the returned results; — means no observation.";
     dateInput.max = today;
     dateInput.min = connector.start > days[0] ? connector.start : days[0];
   }
