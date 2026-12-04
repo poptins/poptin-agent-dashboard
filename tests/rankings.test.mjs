@@ -55,7 +55,7 @@ test('observed positions and an explicitly checked absence are distinct and pers
     id('rankingsForm').dispatchEvent(new w.Event('submit', { cancelable: true }));
     assert.equal(d.querySelectorAll('#rankingsRows tr')[0].lastElementChild.textContent, '#8');
     assert.equal(d.querySelector('[data-status=outside]').getAttribute('aria-label'), 'Not in first 50');
-    assert.match(id('rankingsCoverage').textContent, /^2 of 40/);
+    assert.match(id('rankingsCoverage').textContent, /^2 of 41/);
     saved = w.localStorage.getItem(store);
     id('rankingsDate').value = '2026-12-03';
     id('rankingsForm').dispatchEvent(new w.Event('submit', { cancelable: true }));
@@ -63,7 +63,7 @@ test('observed positions and an explicitly checked absence are distinct and pers
   } finally { w.close(); }
   const copy = run({ saved });
   try {
-    assert.match(copy.id('rankingsCoverage').textContent, /^2 of 40/);
+    assert.match(copy.id('rankingsCoverage').textContent, /^2 of 41/);
   } finally { copy.w.close(); }
 });
 test('operations, calendar and rankings remain mutually exclusive', () => {
@@ -96,9 +96,9 @@ test('public directory snapshot is shared and blank dates are not inferred', () 
     assert.equal(Object.hasOwn(data, 'email subscriber management'), false);
     assert.equal(data['lead generation'], '#29');
     assert.equal(data['welcome email'], '#14');
-    assert.equal(Object.keys(data).length, 40);
+    assert.equal(Object.keys(data).length, 41);
     assert.equal(Object.hasOwn(data, 'Klaviyo'), false);
-    assert.match(id('rankingsCoverage').textContent, /^40 of 40/);
+    assert.match(id('rankingsCoverage').textContent, /^41 of 41/);
   } finally { w.close(); }
 });
 
@@ -135,7 +135,7 @@ test('original and additional terms stay in separate sorted tables', () => {
     const keywords = node => [...node.querySelectorAll('th')].map(x => x.textContent);
     const original = id('rankingsRows');
     const additional = id('rankingsAdditionalRows');
-    assert.equal(keywords(original).length, 15);
+    assert.equal(keywords(original).length, 16);
     assert.equal(keywords(additional).length, 25);
     assert.equal(id('rankingsAdditional').hidden, false);
     id('rankingsSort').value = 'best';
@@ -178,16 +178,18 @@ test('ChatGPT and Claude have distinct daily ranks for the same approved terms',
   try {
     const current = () => Object.fromEntries([...d.querySelectorAll('#rankingsRows tr, #rankingsAdditionalRows tr')].map(r => [r.firstElementChild.textContent, r.lastElementChild.textContent]));
     assert.equal(current()['email marketing'], '50+');
+    assert.equal(current()['email campaign'], '50+');
     id('rankingsConnector').value = 'chatgpt-poptin';
     id('rankingsConnector').dispatchEvent(new w.Event('change'));
     const data = current();
-    assert.equal(Object.keys(data).length, 40);
+    assert.equal(Object.keys(data).length, 41);
     assert.equal(data['email marketing'], '#7');
     assert.equal(data['email campaigns'], '#1');
+    assert.equal(data['email campaign'], '#1');
     assert.equal(data['spin the wheel'], 'Not found');
     assert.equal(Object.hasOwn(data, 'customer reactivation emails'), false);
-    assert.equal(d.querySelectorAll('#rankingsRows tr').length, 15);
+    assert.equal(d.querySelectorAll('#rankingsRows tr').length, 16);
     assert.equal(d.querySelectorAll('#rankingsAdditionalRows tr').length, 25);
-    assert.match(id('rankingsCoverage').textContent, /^40 of 40/);
+    assert.match(id('rankingsCoverage').textContent, /^41 of 41/);
   } finally { w.close(); }
 });
