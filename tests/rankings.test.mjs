@@ -172,3 +172,22 @@ test('refresh restores Rankings only when it was the selected view', () => {
     assert.equal(w.location.hash, '');
   } finally { w.close(); }
 });
+
+test('ChatGPT and Claude have distinct daily ranks for the same approved terms', () => {
+  const { w, d, id } = run({ at: '2026-12-04T13:12:00Z' });
+  try {
+    const current = () => Object.fromEntries([...d.querySelectorAll('#rankingsRows tr, #rankingsAdditionalRows tr')].map(r => [r.firstElementChild.textContent, r.lastElementChild.textContent]));
+    assert.equal(current()['email marketing'], '50+');
+    id('rankingsConnector').value = 'chatgpt-poptin';
+    id('rankingsConnector').dispatchEvent(new w.Event('change'));
+    const data = current();
+    assert.equal(Object.keys(data).length, 40);
+    assert.equal(data['email marketing'], '#7');
+    assert.equal(data['email campaigns'], '#1');
+    assert.equal(data['spin the wheel'], 'Not found');
+    assert.equal(Object.hasOwn(data, 'customer reactivation emails'), false);
+    assert.equal(d.querySelectorAll('#rankingsRows tr').length, 15);
+    assert.equal(d.querySelectorAll('#rankingsAdditionalRows tr').length, 25);
+    assert.match(id('rankingsCoverage').textContent, /^40 of 40/);
+  } finally { w.close(); }
+});
