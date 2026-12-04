@@ -55,7 +55,7 @@ test('observed positions and an explicitly checked absence are distinct and pers
     id('rankingsForm').dispatchEvent(new w.Event('submit', { cancelable: true }));
     assert.equal(d.querySelectorAll('#rankingsRows tr')[0].lastElementChild.textContent, '#8');
     assert.equal(d.querySelector('[data-status=outside]').getAttribute('aria-label'), 'Not in first 50');
-    assert.match(id('rankingsCoverage').textContent, /^2 of 42/);
+    assert.match(id('rankingsCoverage').textContent, /^2 of 40/);
     saved = w.localStorage.getItem(store);
     id('rankingsDate').value = '2026-12-03';
     id('rankingsForm').dispatchEvent(new w.Event('submit', { cancelable: true }));
@@ -63,7 +63,7 @@ test('observed positions and an explicitly checked absence are distinct and pers
   } finally { w.close(); }
   const copy = run({ saved });
   try {
-    assert.match(copy.id('rankingsCoverage').textContent, /^2 of 42/);
+    assert.match(copy.id('rankingsCoverage').textContent, /^2 of 40/);
   } finally { copy.w.close(); }
 });
 test('operations, calendar and rankings remain mutually exclusive', () => {
@@ -92,12 +92,13 @@ test('public directory snapshot is shared and blank dates are not inferred', () 
     assert.equal(data['pop ups'], '#2');
     assert.equal(data['email marketing'], '50+');
     assert.equal(data['exit intent'], '#1');
-    assert.equal(data['customer reactivation emails'], '#1');
+    assert.equal(Object.hasOwn(data, 'customer reactivation emails'), false);
+    assert.equal(Object.hasOwn(data, 'email subscriber management'), false);
     assert.equal(data['lead generation'], '#29');
     assert.equal(data['welcome email'], '#14');
-    assert.equal(Object.keys(data).length, 42);
+    assert.equal(Object.keys(data).length, 40);
     assert.equal(Object.hasOwn(data, 'Klaviyo'), false);
-    assert.match(id('rankingsCoverage').textContent, /^42 of 42/);
+    assert.match(id('rankingsCoverage').textContent, /^40 of 40/);
   } finally { w.close(); }
 });
 
@@ -135,12 +136,12 @@ test('original and additional terms stay in separate sorted tables', () => {
     const original = id('rankingsRows');
     const additional = id('rankingsAdditionalRows');
     assert.equal(keywords(original).length, 15);
-    assert.equal(keywords(additional).length, 27);
+    assert.equal(keywords(additional).length, 25);
     assert.equal(id('rankingsAdditional').hidden, false);
     id('rankingsSort').value = 'best';
     id('rankingsSort').dispatchEvent(new w.Event('change'));
     assert.equal(keywords(original)[0], 'exit intent');
-    assert.equal(keywords(additional)[0], 'customer reactivation emails');
+    assert.equal(keywords(additional)[0], 'exit intent popup');
     assert.ok(!keywords(original).includes('customer reactivation emails'));
     assert.equal(d.querySelectorAll('th[aria-sort=ascending]').length, 2);
     id('rankingsConnector').value = 'claude-poptin';
