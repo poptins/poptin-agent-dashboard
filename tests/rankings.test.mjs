@@ -23,12 +23,15 @@ function run({ saved, at = '2026-12-04T22:30:00Z', hash = '#rankings' } = {}) {
     id('operationsView').hidden = !id('calendarView').hidden;
     id('calendarViewButton').setAttribute('aria-pressed', String(!id('calendarView').hidden));
   };
+  w.eval(source('rankings-data.js'));
   w.eval(source('rankings.js'));
   return { w, d, id, store };
 }
 test('seven manifest terms and seven local dates do not invent earlier positions', () => {
   const { w, d, id } = run();
   try {
+    id('rankingsConnector').value = 'claude-poptin';
+    id('rankingsConnector').dispatchEvent(new w.Event('change'));
     assert.equal(id('rankingsView').hidden, false);
     assert.equal(id('operationsView').hidden, true);
     assert.deepEqual(Array.from(d.querySelectorAll('#rankingsRows th'), n => n.textContent),
@@ -50,9 +53,9 @@ test('observed positions and an explicitly checked absence are distinct and pers
     id('rankingsKeyword').value = 'email';
     id('rankingsPosition').value = 'outside';
     id('rankingsForm').dispatchEvent(new w.Event('submit', { cancelable: true }));
-    assert.equal(d.querySelector('[data-status=ranked]').textContent, '#8');
+    assert.equal(d.querySelectorAll('#rankingsRows tr')[0].lastElementChild.textContent, '#8');
     assert.equal(d.querySelector('[data-status=outside]').getAttribute('aria-label'), 'Not in first 50');
-    assert.match(id('rankingsCoverage').textContent, /^2 of 7/);
+    assert.match(id('rankingsCoverage').textContent, /^2 of 15/);
     saved = w.localStorage.getItem(store);
     id('rankingsDate').value = '2026-12-03';
     id('rankingsForm').dispatchEvent(new w.Event('submit', { cancelable: true }));
@@ -60,7 +63,7 @@ test('observed positions and an explicitly checked absence are distinct and pers
   } finally { w.close(); }
   const copy = run({ saved });
   try {
-    assert.match(copy.id('rankingsCoverage').textContent, /^2 of 7/);
+    assert.match(copy.id('rankingsCoverage').textContent, /^2 of 15/);
   } finally { copy.w.close(); }
 });
 test('operations, calendar and rankings remain mutually exclusive', () => {
@@ -77,5 +80,18 @@ test('operations, calendar and rankings remain mutually exclusive', () => {
     id('rankingsViewButton').click();
     d.querySelector('.product-tabs button').click();
     assert.deepEqual(states(), [false, true, true]);
+  } finally { w.close(); }
+});
+
+test('public directory snapshot is shared and blank dates are not inferred', () => {
+  const { w, d, id } = run({ at: '2026-12-04T13:12:00Z' });
+  try {
+    assert.equal(id('rankingsListing').href, 'https://claude.ai/directory/poptin-email-marketing-pop-ups');
+    const data = Object.fromEntries([...d.querySelectorAll('#rankingsRows tr')].map(r => [r.firstElementChild.textContent, r.lastElementChild.textContent]));
+    assert.equal(data.popups, '#8');
+    assert.equal(data['pop ups'], '#2');
+    assert.equal(data['email marketing'], '50+');
+    assert.equal(data['exit intent'], '#1');
+    assert.match(id('rankingsCoverage').textContent, /^15 of 15/);
   } finally { w.close(); }
 });

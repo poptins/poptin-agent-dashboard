@@ -3,8 +3,18 @@
 
   const connectors = [
     {
+      id: "claude-poptin-directory",
+      name: "Poptin - Email Marketing & Pop Ups · Claude connector",
+      listing: "https://claude.ai/directory/poptin-email-marketing-pop-ups",
+      keywordSource: "https://claude.ai/directory",
+      keywords: ["pop up", "pop ups", "popup", "popups", "exit intent", "exit pop up", "email", "newsletter", "newsletters", "spin the wheel", "email pop up", "email popup", "email marketing", "email campaigns", "email automation"],
+      source: "Public Claude Directory search, signed out, default results. These are positions for the Poptin connector, not the separate Claude plugin or Claude’s overall directory rank.",
+      start: "2026-12-04",
+    },
+    {
       id: "claude-poptin",
-      name: "Poptin - Email Marketing & Pop Ups · Claude",
+      name: "Poptin · Claude plugin (separate listing)",
+      source: "Exact Claude plugin listing. The public connector’s rankings do not apply to this plugin. Keywords come from Poptin’s public plugin manifest.",
       listing: "https://claude.ai/plugins/id/plugin_015ANqwUMshoK3sVCyWH1SiW",
       keywordSource: "https://github.com/Poptin-LTD/Poptin-MCP/blob/main/plugins/claude/.claude-plugin/plugin.json",
       keywords: ["poptin", "mcp", "marketing", "popups", "forms", "email", "analytics"],
@@ -76,14 +86,15 @@
     }
     id("rankingsDays").replaceChildren(header);
     let recorded = 0;
-    const rows = connector.keywords.map(keyword => {
+    const terms = connector.keywords;
+    const rows = terms.map(keyword => {
       const row = element("tr", "");
       const title = element("th", keyword);
       title.scope = "row";
       row.append(title);
       for (const day of days) {
         const before = day < connector.start;
-        const rank = records[key(connector, day, keyword)];
+        const rank = window.poptinDirectoryRankings?.[connector.id]?.[day]?.[keyword] ?? records[key(connector, day, keyword)];
         const found = !before && isRank(rank);
         const outside = !before && rank === "outside";
         const label = before ? "Before tracking began" : found ? "Rank " + rank : outside ? "Not in first 50" : "Not measured";
@@ -99,8 +110,9 @@
     id("rankingsRows").replaceChildren(...rows);
     id("rankingsListing").href = connector.listing;
     id("rankingsKeywords").href = connector.keywordSource;
-    id("rankingsSource").textContent = "Source: signed-in Claude Plugins search. Keywords come from Poptin’s public Claude plugin manifest. Tracking began " + connector.start + ". This is search position, not Claude’s overall directory rank.";
-    id("rankingsCoverage").textContent = recorded + " of " + connector.keywords.length + " keywords measured today. Automatic collection is not connected. — means no observation.";
+    id("rankingsKeywords").textContent = connector.id === "claude-poptin-directory" ? "Search source" : "Keyword source";
+    id("rankingsSource").textContent = connector.source + " Tracking window begins " + connector.start + ".";
+    id("rankingsCoverage").textContent = recorded + " of " + terms.length + " searches measured today. 50+ means not in the first 50 results; — means no observation.";
     dateInput.max = today;
     dateInput.min = connector.start > days[0] ? connector.start : days[0];
   }
