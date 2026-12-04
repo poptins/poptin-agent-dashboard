@@ -87,7 +87,7 @@ test('public directory snapshot is shared and blank dates are not inferred', () 
   const { w, d, id } = run({ at: '2026-12-04T13:12:00Z' });
   try {
     assert.equal(id('rankingsListing').href, 'https://claude.ai/directory/poptin-email-marketing-pop-ups');
-    const data = Object.fromEntries([...d.querySelectorAll('#rankingsRows tr')].map(r => [r.firstElementChild.textContent, r.lastElementChild.textContent]));
+    const data = Object.fromEntries([...d.querySelectorAll('#rankingsRows tr, #rankingsAdditionalRows tr')].map(r => [r.firstElementChild.textContent, r.lastElementChild.textContent]));
     assert.equal(data.popups, '#8');
     assert.equal(data['pop ups'], '#2');
     assert.equal(data['email marketing'], '50+');
@@ -125,5 +125,27 @@ test('sorting uses the latest measured day and keeps unranked and unmeasured row
     set('original');
     assert.deepEqual(get(), original);
     assert.equal(d.querySelector('th[aria-sort]'), null);
+  } finally { w.close(); }
+});
+
+test('original and additional terms stay in separate sorted tables', () => {
+  const { w, d, id } = run({ at: '2026-12-04T13:12:00Z' });
+  try {
+    const keywords = node => [...node.querySelectorAll('th')].map(x => x.textContent);
+    const original = id('rankingsRows');
+    const additional = id('rankingsAdditionalRows');
+    assert.equal(keywords(original).length, 15);
+    assert.equal(keywords(additional).length, 27);
+    assert.equal(id('rankingsAdditional').hidden, false);
+    id('rankingsSort').value = 'best';
+    id('rankingsSort').dispatchEvent(new w.Event('change'));
+    assert.equal(keywords(original)[0], 'exit intent');
+    assert.equal(keywords(additional)[0], 'customer reactivation emails');
+    assert.ok(!keywords(original).includes('customer reactivation emails'));
+    assert.equal(d.querySelectorAll('th[aria-sort=ascending]').length, 2);
+    id('rankingsConnector').value = 'claude-poptin';
+    id('rankingsConnector').dispatchEvent(new w.Event('change'));
+    assert.equal(id('rankingsAdditional').hidden, true);
+    assert.equal(keywords(original).length, 7);
   } finally { w.close(); }
 });
