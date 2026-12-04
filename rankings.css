@@ -1,0 +1,23 @@
+.rankings-view[hidden] { display: none; }
+.rankings-view { padding: clamp(16px, 4vw, 32px); margin-bottom: 20px; }
+.rankings-heading { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: 14px; }
+.rankings-heading h2 { margin: 0; }
+.rankings-view label { display: grid; gap: 5px; font-size: .88rem; font-weight: 700; }
+.rankings-view select, .rankings-view input, .rankings-view form button {
+  background: var(--surface-2); color: var(--ink); border: 1px solid var(--line);
+  border-radius: 8px; padding: 8px 10px; font: inherit;
+}
+.rankings-view form button { cursor: pointer; }
+.rankings-links { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.rankings-links a { color: var(--ink); }
+.rankings-source, .rankings-view details p, .rankings-view caption { color: var(--muted); line-height: 1.5; }
+.rankings-coverage { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; background: var(--surface-2); }
+.rankings-scroll { overflow-x: auto; margin: 16px 0; }
+.rankings-view table { border-collapse: collapse; min-width: 610px; width: 100%; font-variant-numeric: tabular-nums; }
+.rankings-view caption { text-align: left; padding-bottom: 8px; font-size: .9rem; }
+.rankings-view th, .rankings-view td { padding: 9px; border-bottom: 1px solid var(--line); text-align: center; }
+.rankings-view th:first-child { text-align: left; }
+.rankings-view [data-status="missing"], .rankings-view [data-status="before"] { color: var(--muted); }
+.rankings-record { margin: 20px 0 0; }
+.rankings-record summary { font-weight: 700; cursor: pointer; }
+.rankings-record form { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; }

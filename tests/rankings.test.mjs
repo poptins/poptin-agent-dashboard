@@ -1,0 +1,81 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { JSDOM } from 'jsdom';
+
+const source = name => readFileSync(new URL('../' + name, import.meta.url), 'utf8');
+function run({ saved, at = '2026-12-04T22:30:00Z', hash = '#rankings' } = {}) {
+  const dom = new JSDOM(source('dashboard.html'), {
+    url: 'https://dashboard.example/dashboard.html' + hash,
+    runScripts: 'outside-only',
+  });
+  const w = dom.window;
+  const d = w.document;
+  const DateImpl = w.Date;
+  w.Date = class extends DateImpl {
+    constructor(...args) { super(...(args.length ? args : [at])); }
+  };
+  const id = name => d.getElementById(name);
+  const store = 'poptin-connector-rankings-v1';
+  if (saved) w.localStorage.setItem(store, saved);
+  id('calendarViewButton').onclick = () => {
+    id('calendarView').hidden = !id('calendarView').hidden;
+    id('operationsView').hidden = !id('calendarView').hidden;
+    id('calendarViewButton').setAttribute('aria-pressed', String(!id('calendarView').hidden));
+  };
+  w.eval(source('rankings.js'));
+  return { w, d, id, store };
+}
+test('seven manifest terms and seven local dates do not invent earlier positions', () => {
+  const { w, d, id } = run();
+  try {
+    assert.equal(id('rankingsView').hidden, false);
+    assert.equal(id('operationsView').hidden, true);
+    assert.deepEqual(Array.from(d.querySelectorAll('#rankingsRows th'), n => n.textContent),
+      ['poptin', 'mcp', 'marketing', 'popups', 'forms', 'email', 'analytics']);
+    assert.equal(id('rankingsListing').href, 'https://claude.ai/plugins/id/plugin_015ANqwUMshoK3sVCyWH1SiW');
+    assert.equal(id('rankingsDate').value, '2026-12-05');
+    assert.equal(d.querySelectorAll('#rankingsDays th').length, 8);
+    assert.equal(d.querySelectorAll('[data-status=before]').length, 35);
+    assert.equal(d.querySelectorAll('[data-status=missing]').length, 14);
+    assert.match(id('rankingsCoverage').textContent, /^0 of 7/);
+  } finally { w.close(); }
+});
+test('observed positions and an explicitly checked absence are distinct and persist locally', () => {
+  const { w, d, id, store } = run();
+  let saved;
+  try {
+    id('rankingsPosition').value = '8';
+    id('rankingsForm').dispatchEvent(new w.Event('submit', { cancelable: true }));
+    id('rankingsKeyword').value = 'email';
+    id('rankingsPosition').value = 'outside';
+    id('rankingsForm').dispatchEvent(new w.Event('submit', { cancelable: true }));
+    assert.equal(d.querySelector('[data-status=ranked]').textContent, '#8');
+    assert.equal(d.querySelector('[data-status=outside]').getAttribute('aria-label'), 'Not in first 50');
+    assert.match(id('rankingsCoverage').textContent, /^2 of 7/);
+    saved = w.localStorage.getItem(store);
+    id('rankingsDate').value = '2026-12-03';
+    id('rankingsForm').dispatchEvent(new w.Event('submit', { cancelable: true }));
+    assert.equal(w.localStorage.getItem(store), saved);
+  } finally { w.close(); }
+  const copy = run({ saved });
+  try {
+    assert.match(copy.id('rankingsCoverage').textContent, /^2 of 7/);
+  } finally { copy.w.close(); }
+});
+test('operations, calendar and rankings remain mutually exclusive', () => {
+  const { w, d, id } = run({ hash: '' });
+  try {
+    const states = () => ['operationsView', 'calendarView', 'rankingsView'].map(x => id(x).hidden);
+    assert.deepEqual(states(), [false, true, true]);
+    id('calendarViewButton').click();
+    assert.deepEqual(states(), [true, false, true]);
+    id('rankingsViewButton').click();
+    assert.deepEqual(states(), [true, true, false]);
+    id('calendarViewButton').click();
+    assert.deepEqual(states(), [true, false, true]);
+    id('rankingsViewButton').click();
+    d.querySelector('.product-tabs button').click();
+    assert.deepEqual(states(), [false, true, true]);
+  } finally { w.close(); }
+});

@@ -12,6 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=20261003-video-agents1">
   <link rel="stylesheet" href="calendar-view.css?v=20260902-product-favicons1">
+  <link rel="stylesheet" href="rankings.css?v=20261204-1">
   <link rel="stylesheet" href="company-tree.css?v=20261005-followups1">
 </head>
 <body>
@@ -43,6 +44,7 @@
           </nav>
         </div>
         <div class="hero-actions">
+          <button class="calendar-view-button" id="rankingsViewButton" type="button" aria-controls="rankingsView" aria-pressed="false">Rankings</button>
           <button class="calendar-view-button" id="calendarViewButton" type="button" aria-controls="calendarView" aria-pressed="false">▦ Calendar view</button>
           <div class="updated-card">
             <span>LAST CHECKED</span>
@@ -121,6 +123,40 @@
         </section>
       </div>
 
+      <section class="panel rankings-view" id="rankingsView" hidden aria-labelledby="rankingsTitle">
+        <div class="rankings-heading">
+          <div>
+            <p class="eyebrow">CONNECTOR DISCOVERY</p>
+            <h2 id="rankingsTitle" tabindex="-1">Keyword rankings</h2>
+          </div>
+          <label for="rankingsConnector">Connector
+            <select id="rankingsConnector"></select>
+          </label>
+        </div>
+        <p class="rankings-links"><a id="rankingsListing" target="_blank" rel="noopener">Open in Claude</a><span aria-hidden="true">·</span><a id="rankingsKeywords" target="_blank" rel="noopener">Keyword source</a></p>
+        <p id="rankingsSource" class="rankings-source"></p>
+        <p id="rankingsCoverage" class="rankings-coverage" role="status"></p>
+        <div class="rankings-scroll" tabindex="0" aria-label="Scroll the seven-day keyword ranking table">
+          <table>
+            <caption>Last seven days, Israel time. #1 is the first result.</caption>
+            <thead id="rankingsDays"></thead>
+            <tbody id="rankingsRows"></tbody>
+          </table>
+        </div>
+        <details class="rankings-record">
+          <summary>Record a signed-in search result</summary>
+          <p>In Claude’s Plugins search, clear filters, keep the default sort and search the exact keyword. Use the same account and locale each day. Count only the matching plugin. Record “Not in first 50” only after checking the first 50 results or reaching the end of the list.</p>
+          <form id="rankingsForm">
+            <label>Keyword<select id="rankingsKeyword" required></select></label>
+            <label>Date <input id="rankingsDate" type="date" required></label>
+            <label>Position
+              <select id="rankingsPosition" required></select>
+            </label>
+            <button type="submit">Save observation</button>
+          </form>
+          <p id="rankingsMessage" role="status">Manual observations are stored in this browser only. They are not uploaded or shared.</p>
+        </details>
+      </section>
       <section class="calendar-view" id="calendarView" hidden aria-labelledby="calendarTitle">
         <div class="calendar-shell">
           <header class="calendar-header">
@@ -158,6 +194,7 @@
   <script src="product-tabs.js?v=20261005-company1"></script>
   <script src="preserve-agent-on-product-switch.js"></script>
   <script src="calendar-view.js?v=20261003-facebook-story1"></script>
+  <script src="rankings.js?v=20261204-1"></script>
   <script src="glossary-activity-links.js"></script>
   <script src="optimization-opportunities.js"></script>
 </body>
