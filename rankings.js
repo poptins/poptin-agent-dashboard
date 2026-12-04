@@ -150,8 +150,16 @@
     render();
   }
 
+  function rememberRankings(open) {
+    if (open ? location.hash === "#rankings" : location.hash !== "#rankings") return;
+    const next = new URL(location.href);
+    next.hash = open ? "#rankings" : "";
+    history.replaceState(history.state, "", next);
+  }
+
   function showRankings(open) {
     if (open && calendarButton.getAttribute("aria-pressed") === "true") calendarButton.click();
+    rememberRankings(open);
     view.hidden = !open;
     operations.hidden = open || !calendar.hidden;
     button.classList.toggle("active", open);
@@ -171,6 +179,7 @@
   button.addEventListener("click", () => showRankings(view.hidden));
   calendarButton.addEventListener("click", () => {
     if (!view.hidden) {
+      rememberRankings(false);
       view.hidden = true;
       button.classList.remove("active");
       button.setAttribute("aria-pressed", "false");

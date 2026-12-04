@@ -149,3 +149,25 @@ test('original and additional terms stay in separate sorted tables', () => {
     assert.equal(keywords(original).length, 7);
   } finally { w.close(); }
 });
+
+test('refresh restores Rankings only when it was the selected view', () => {
+  const { w, d, id } = run({ hash: '?product=poptin' });
+  try {
+    id('rankingsViewButton').click();
+    assert.equal(w.location.hash, '#rankings');
+    assert.equal(w.location.search, '?product=poptin');
+    const reload = run({ hash: w.location.hash });
+    try { assert.equal(reload.id('rankingsView').hidden, false); }
+    finally { reload.w.close(); }
+    id('calendarViewButton').click();
+    assert.equal(w.location.hash, '');
+    assert.equal(id('rankingsView').hidden, true);
+    id('rankingsViewButton').click();
+    assert.equal(w.location.hash, '#rankings');
+    d.querySelector('.product-tabs button').click();
+    assert.equal(w.location.hash, '');
+    id('rankingsViewButton').click();
+    id('rankingsViewButton').click();
+    assert.equal(w.location.hash, '');
+  } finally { w.close(); }
+});
