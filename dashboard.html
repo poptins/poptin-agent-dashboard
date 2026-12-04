@@ -136,9 +136,16 @@
         <p class="rankings-links"><a id="rankingsListing" target="_blank" rel="noopener">Open in Claude</a><span aria-hidden="true">·</span><a id="rankingsKeywords" target="_blank" rel="noopener">Keyword source</a></p>
         <p id="rankingsSource" class="rankings-source"></p>
         <p id="rankingsCoverage" class="rankings-coverage" role="status"></p>
+        <label for="rankingsSort">Sort by
+          <select id="rankingsSort" aria-describedby="rankingsSortDate">
+            <option value="original">Original keyword order</option>
+            <option value="best">Latest rank: best first</option>
+            <option value="worst">Latest rank: worst first</option>
+          </select>
+        </label>
         <div class="rankings-scroll" tabindex="0" aria-label="Scroll the seven-day keyword ranking table">
           <table>
-            <caption>Last seven days, Israel time. #1 is the first result.</caption>
+            <caption>Last seven days, Israel time. #1 is the first result. <span id="rankingsSortDate"></span></caption>
             <thead id="rankingsDays"></thead>
             <tbody id="rankingsRows"></tbody>
           </table>
@@ -195,7 +202,7 @@
   <script src="preserve-agent-on-product-switch.js"></script>
   <script src="calendar-view.js?v=20261003-facebook-story1"></script>
   <script src="rankings-data.js?v=20261204-3"></script>
-  <script src="rankings.js?v=20261204-3"></script>
+  <script src="rankings.js?v=20261204-4"></script>
   <script src="glossary-activity-links.js"></script>
   <script src="optimization-opportunities.js"></script>
 </body>

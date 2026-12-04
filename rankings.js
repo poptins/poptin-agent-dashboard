@@ -64,16 +64,35 @@
   if (!records || typeof records !== "object" || Array.isArray(records)) records = {};
   const connectorInput = id("rankingsConnector");
   const keywordInput = id("rankingsKeyword");
+  const sortInput = id("rankingsSort");
   const dateInput = id("rankingsDate");
   const positionInput = id("rankingsPosition");
   const getConnector = () => connectors.find(item => item.id === connectorInput.value) || connectors[0];
   const key = (connector, day, keyword) => connector.id + ":" + day + ":" + keyword;
   const isRank = value => Number.isInteger(value) && value >= 1 && value <= 50;
 
+  const observation = (connector, day, keyword) =>
+    window.poptinDirectoryRankings?.[connector.id]?.[day]?.[keyword] ?? records[key(connector, day, keyword)];
+
   function render() {
     const connector = getConnector();
     const today = dayKey();
     const days = Array.from({ length: 7 }, (_, i) => offsetDay(today, i - 6));
+    const sortMode = sortInput.value;
+    const terms = [...connector.keywords];
+    const sortDay = sortMode !== "original" && [...days].reverse().find(day =>
+      day >= connector.start && terms.some(keyword => {
+        const value = observation(connector, day, keyword);
+        return isRank(value) || value === "outside";
+      })
+    );
+    if (sortDay) {
+      const weight = value => isRank(value) ? (sortMode === "worst" ? -value : value) : value === "outside" ? 51 : 52;
+      terms.sort((a, b) => weight(observation(connector, sortDay, a)) - weight(observation(connector, sortDay, b)));
+    }
+    id("rankingsSortDate").textContent = sortMode === "original" ? "" : sortDay
+      ? "Sorted by " + dayLabel.format(new Date(sortDay + "T00:00:00Z")) + ". Unranked and unmeasured appear last."
+      : "No observations to sort in this seven-day window.";
     const header = element("tr", "");
     const keywordHeader = element("th", "Keyword");
     keywordHeader.scope = "col";
@@ -82,11 +101,11 @@
       const th = element("th", dayLabel.format(new Date(day + "T00:00:00Z")));
       th.scope = "col";
       th.title = day;
+      if (day === sortDay) th.setAttribute("aria-sort", sortMode === "best" ? "ascending" : "descending");
       header.append(th);
     }
     id("rankingsDays").replaceChildren(header);
     let recorded = 0;
-    const terms = connector.keywords;
     const rows = terms.map(keyword => {
       const row = element("tr", "");
       const title = element("th", keyword);
@@ -94,7 +113,7 @@
       row.append(title);
       for (const day of days) {
         const before = day < connector.start;
-        const rank = window.poptinDirectoryRankings?.[connector.id]?.[day]?.[keyword] ?? records[key(connector, day, keyword)];
+        const rank = observation(connector, day, keyword);
         const found = !before && isRank(rank);
         const outside = !before && rank === "outside";
         const label = before ? "Before tracking began" : found ? "Rank " + rank : outside ? "Not in first 50" : "Not measured";
@@ -141,6 +160,7 @@
   connectorInput.replaceChildren(...connectors.map(c => option(c.id, c.name)));
   positionInput.replaceChildren(option("", "Choose a result"), ...Array.from({ length: 50 }, (_, i) => option(String(i + 1), "#" + (i + 1))), option("outside", "Not in first 50"));
   connectorInput.addEventListener("change", pickConnector);
+  sortInput.addEventListener("change", render);
   button.addEventListener("click", () => showRankings(view.hidden));
   calendarButton.addEventListener("click", () => {
     if (!view.hidden) {
