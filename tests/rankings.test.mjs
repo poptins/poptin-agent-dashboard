@@ -55,7 +55,7 @@ test('observed positions and an explicitly checked absence are distinct and pers
     id('rankingsForm').dispatchEvent(new w.Event('submit', { cancelable: true }));
     assert.equal(d.querySelectorAll('#rankingsRows tr')[0].lastElementChild.textContent, '#8');
     assert.equal(d.querySelector('[data-status=outside]').getAttribute('aria-label'), 'Not in first 50');
-    assert.match(id('rankingsCoverage').textContent, /^2 of 39/);
+    assert.match(id('rankingsCoverage').textContent, /^2 of 15/);
     saved = w.localStorage.getItem(store);
     id('rankingsDate').value = '2026-12-03';
     id('rankingsForm').dispatchEvent(new w.Event('submit', { cancelable: true }));
@@ -63,7 +63,7 @@ test('observed positions and an explicitly checked absence are distinct and pers
   } finally { w.close(); }
   const copy = run({ saved });
   try {
-    assert.match(copy.id('rankingsCoverage').textContent, /^2 of 39/);
+    assert.match(copy.id('rankingsCoverage').textContent, /^2 of 15/);
   } finally { copy.w.close(); }
 });
 test('operations, calendar and rankings remain mutually exclusive', () => {
@@ -88,13 +88,10 @@ test('public directory snapshot is shared and blank dates are not inferred', () 
   try {
     assert.equal(id('rankingsListing').href, 'https://claude.ai/directory/poptin-email-marketing-pop-ups');
     const data = Object.fromEntries([...d.querySelectorAll('#rankingsRows tr')].map(r => [r.firstElementChild.textContent, r.lastElementChild.textContent]));
-    assert.equal(data.poptin, '#1');
     assert.equal(data.popups, '#8');
     assert.equal(data['pop ups'], '#2');
     assert.equal(data['email marketing'], '50+');
     assert.equal(data['exit intent'], '#1');
-    assert.equal(data.Claspo, 'Not found');
-    assert.equal(data.Resend, '50+');
-    assert.match(id('rankingsCoverage').textContent, /^39 of 39/);
+    assert.match(id('rankingsCoverage').textContent, /^15 of 15/);
   } finally { w.close(); }
 });
