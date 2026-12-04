@@ -7,8 +7,7 @@
       name: "Poptin - Email Marketing & Pop Ups · Claude connector",
       listing: "https://claude.ai/directory/poptin-email-marketing-pop-ups",
       keywordSource: "https://claude.ai/directory",
-      keywords: ["poptin", "mcp", "marketing", "popups", "forms", "email", "analytics", "email marketing", "email campaigns", "pop ups", "segments", "pop up", "popup", "exit intent", "exit pop up", "newsletter", "newsletters", "spin the wheel", "email pop up", "email popup", "email automation"],
-      competitors: ["Postiz", "Zernio", "Bazzly", "Resend", "Sequenzy", "Claspo", "Klaviyo", "Nitrosend", "Omnisend", "ActiveCampaign", "Mailchimp", "Brevo", "OptinMonster", "Privy", "Wisepops", "MailerLite", "ConvertKit", "GetResponse"],
+      keywords: ["pop up", "pop ups", "popup", "popups", "exit intent", "exit pop up", "email", "newsletter", "newsletters", "spin the wheel", "email pop up", "email popup", "email marketing", "email campaigns", "email automation"],
       source: "Public Claude Directory search, signed out, default results. These are positions for the Poptin connector, not the separate Claude plugin or Claude’s overall directory rank.",
       start: "2026-12-04",
     },
@@ -71,8 +70,6 @@
   const key = (connector, day, keyword) => connector.id + ":" + day + ":" + keyword;
   const isRank = value => Number.isInteger(value) && value >= 1 && value <= 50;
 
-  const termsFor = connector => [...connector.keywords, ...(connector.competitors || [])];
-
   function render() {
     const connector = getConnector();
     const today = dayKey();
@@ -89,25 +86,23 @@
     }
     id("rankingsDays").replaceChildren(header);
     let recorded = 0;
-    const terms = termsFor(connector);
+    const terms = connector.keywords;
     const rows = terms.map(keyword => {
       const row = element("tr", "");
       const title = element("th", keyword);
       title.scope = "row";
-      if (connector.competitors?.includes(keyword)) title.title = "Competitor name search: position of Poptin, not the competitor";
       row.append(title);
       for (const day of days) {
         const before = day < connector.start;
         const rank = window.poptinDirectoryRankings?.[connector.id]?.[day]?.[keyword] ?? records[key(connector, day, keyword)];
         const found = !before && isRank(rank);
         const outside = !before && rank === "outside";
-        const absent = !before && rank === "absent";
-        const label = before ? "Before tracking began" : found ? "Rank " + rank : outside ? "Not in first 50" : absent ? "Not found in the returned results" : "Not measured";
-        const cell = element("td", found ? "#" + rank : outside ? "50+" : absent ? "Not found" : "—");
-        cell.dataset.status = before ? "before" : found ? "ranked" : outside || absent ? "outside" : "missing";
+        const label = before ? "Before tracking began" : found ? "Rank " + rank : outside ? "Not in first 50" : "Not measured";
+        const cell = element("td", found ? "#" + rank : outside ? "50+" : "—");
+        cell.dataset.status = before ? "before" : found ? "ranked" : outside ? "outside" : "missing";
         cell.title = label;
         cell.setAttribute("aria-label", label);
-        if (day === today && (found || outside || absent)) recorded++;
+        if (day === today && (found || outside)) recorded++;
         row.append(cell);
       }
       return row;
@@ -117,14 +112,14 @@
     id("rankingsKeywords").href = connector.keywordSource;
     id("rankingsKeywords").textContent = connector.id === "claude-poptin-directory" ? "Search source" : "Keyword source";
     id("rankingsSource").textContent = connector.source + " Tracking window begins " + connector.start + ".";
-    id("rankingsCoverage").textContent = recorded + " of " + terms.length + " searches measured today. Brand rows show where Poptin appears for that search. 50+ means not in the first 50 results; — means no observation.";
+    id("rankingsCoverage").textContent = recorded + " of " + terms.length + " searches measured today. 50+ means not in the first 50 results; — means no observation.";
     dateInput.max = today;
     dateInput.min = connector.start > days[0] ? connector.start : days[0];
   }
 
   function pickConnector() {
     const connector = getConnector();
-    keywordInput.replaceChildren(...termsFor(connector).map(word => option(word, word)));
+    keywordInput.replaceChildren(...connector.keywords.map(word => option(word, word)));
     dateInput.value = dayKey();
     render();
   }
@@ -167,7 +162,7 @@
     const date = dateInput.value;
     const raw = positionInput.value;
     const rank = raw === "outside" ? raw : Number(raw);
-    if (!termsFor(connector).includes(keywordInput.value) || !/^\d{4}-\d{2}-\d{2}$/.test(date) || !dateInput.checkValidity() || (!isRank(rank) && rank !== "outside")) return;
+    if (!connector.keywords.includes(keywordInput.value) || !/^\d{4}-\d{2}-\d{2}$/.test(date) || !dateInput.checkValidity() || (!isRank(rank) && rank !== "outside")) return;
     const next = { ...records, [key(connector, date, keywordInput.value)]: rank };
     try {
       localStorage.setItem(storageKey, JSON.stringify(next));
