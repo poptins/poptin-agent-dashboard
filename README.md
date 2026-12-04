@@ -64,3 +64,18 @@ The PR-only Company tree visual smoke workflow renders offline component fixture
 Follow-up agents are nested directly under their verified originating agent in the company tree. Each retains its own selection, triggers, details and activity. Search keeps the parent/follow-up context; department collapse includes both. Relationships are explicit and product-scoped, so the all-product view never nests a follow-up under another product's agent. No execution or schedule definitions change.
 
 Interview Publishing and Monthly Product Updates are Poptin-only workflow references in Content & SEO. They describe the existing per-artifact review-led paths and link to their sources; they do not add backend agents, dispatches or recurring schedules. The Local Codex agents panel lists the four user-supplied names as informational references only. Labels containing “Daily” or “2-days” are retained as names, not interpreted as verified schedules. Local references are never registered in agent data, calendar events, workflow fetching, activity or health/connection checks.
+
+## Connector keyword rankings
+
+The **Rankings** view compares the last seven calendar dates in Asia/Jerusalem.
+It starts December 4, 2026 with the seven declared keywords in Poptin’s public
+Claude plugin manifest. The metric is the plugin’s position in signed-in Claude
+**Plugins** search for an exact query, not the overall developer-portal rank.
+A missing observation does not mean the plugin did not appear. “50+” is shown
+only when someone records that it did not appear in the checked results.
+
+Manual observations live in browser local storage; no account details, private
+search results or cookies are sent to GitHub Pages. There is no automated
+collector or shared ranking history until a reliable, authorized source for the
+exact plugin is available. The public Claude Marketplace search is not used as
+a substitute for the in-app measurement.
