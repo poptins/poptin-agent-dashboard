@@ -4,6 +4,7 @@
   const connectors = [
     {
       id: "claude-poptin-directory",
+      primaryKeywordCount: 15,
       name: "Poptin - Email Marketing & Pop Ups · Claude connector",
       listing: "https://claude.ai/directory/poptin-email-marketing-pop-ups",
       keywordSource: "https://claude.ai/directory",
@@ -79,7 +80,9 @@
     const today = dayKey();
     const days = Array.from({ length: 7 }, (_, i) => offsetDay(today, i - 6));
     const sortMode = sortInput.value;
-    const terms = [...connector.keywords];
+    const terms = connector.keywords;
+    const primaryCount = connector.primaryKeywordCount ?? terms.length;
+    const groups = [terms.slice(0, primaryCount), terms.slice(primaryCount)];
     const sortDay = sortMode !== "original" && [...days].reverse().find(day =>
       day >= connector.start && terms.some(keyword => {
         const value = observation(connector, day, keyword);
@@ -88,7 +91,7 @@
     );
     if (sortDay) {
       const weight = value => isRank(value) ? (sortMode === "worst" ? -value : value) : value === "outside" ? 51 : 52;
-      terms.sort((a, b) => weight(observation(connector, sortDay, a)) - weight(observation(connector, sortDay, b)));
+      for (const group of groups) group.sort((a, b) => weight(observation(connector, sortDay, a)) - weight(observation(connector, sortDay, b)));
     }
     id("rankingsSortDate").textContent = sortMode === "original" ? "" : sortDay
       ? "Sorted by " + dayLabel.format(new Date(sortDay + "T00:00:00Z")) + ". Unranked and unmeasured appear last."
@@ -105,8 +108,11 @@
       header.append(th);
     }
     id("rankingsDays").replaceChildren(header);
+    id("rankingsAdditionalDays").replaceChildren(header.cloneNode(true));
+    id("rankingsAdditional").hidden = groups[1].length === 0;
+    id("rankingsPrimaryCaption").textContent = groups[1].length ? "Original " + primaryCount + " keywords" : "Keywords";
     let recorded = 0;
-    const rows = terms.map(keyword => {
+    const renderRow = keyword => {
       const row = element("tr", "");
       const title = element("th", keyword);
       title.scope = "row";
@@ -125,8 +131,9 @@
         row.append(cell);
       }
       return row;
-    });
-    id("rankingsRows").replaceChildren(...rows);
+    };
+    id("rankingsRows").replaceChildren(...groups[0].map(renderRow));
+    id("rankingsAdditionalRows").replaceChildren(...groups[1].map(renderRow));
     id("rankingsListing").href = connector.listing;
     id("rankingsKeywords").href = connector.keywordSource;
     id("rankingsKeywords").textContent = connector.id === "claude-poptin-directory" ? "Search source" : "Keyword source";
