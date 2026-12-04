@@ -42,7 +42,8 @@ window.poptinDirectoryRankings = {
       "Poptin": 1,
       "Popup Maker": 5,
       "Popup Builder": 3,
-      "conversion rate optimization": 6
+      "conversion rate optimization": 6,
+      "welcome email": 14
     }
   }
 };
