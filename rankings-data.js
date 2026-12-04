@@ -43,7 +43,8 @@ window.poptinDirectoryRankings = {
       "Popup Maker": 5,
       "Popup Builder": 3,
       "conversion rate optimization": 6,
-      "welcome email": 14
+      "welcome email": 14,
+      "email campaign": "outside"
     }
   },
   "chatgpt-poptin": {
@@ -87,7 +88,8 @@ window.poptinDirectoryRankings = {
       "Popup Maker": 1,
       "Popup Builder": 1,
       "conversion rate optimization": 3,
-      "welcome email": 4
+      "welcome email": 4,
+      "email campaign": 1
     }
   }
 };
