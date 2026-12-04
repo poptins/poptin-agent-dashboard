@@ -100,3 +100,30 @@ test('public directory snapshot is shared and blank dates are not inferred', () 
     assert.match(id('rankingsCoverage').textContent, /^42 of 42/);
   } finally { w.close(); }
 });
+
+test('sorting uses the latest measured day and keeps unranked and unmeasured rows last', () => {
+  const day = '2026-12-05';
+  const saved = JSON.stringify({
+    ['claude-poptin-directory:' + day + ':pop ups']: 2,
+    ['claude-poptin-directory:' + day + ':newsletter']: 36,
+    ['claude-poptin-directory:' + day + ':email']: 'outside',
+  });
+  const { w, d, id } = run({ saved, at: '2026-12-06T14:00:00Z' });
+  try {
+    const get = () => [...d.querySelectorAll('#rankingsRows th')].map(x => x.textContent);
+    const set = value => {
+      id('rankingsSort').value = value;
+      id('rankingsSort').dispatchEvent(new w.Event('change'));
+    };
+    const original = get();
+    set('best');
+    assert.deepEqual(get().slice(0, 4), ['pop ups', 'newsletter', 'email', 'pop up']);
+    assert.equal(d.querySelector('th[aria-sort=ascending]').title, day);
+    set('worst');
+    assert.deepEqual(get().slice(0, 4), ['newsletter', 'pop ups', 'email', 'pop up']);
+    assert.equal(d.querySelector('th[aria-sort=descending]').title, day);
+    set('original');
+    assert.deepEqual(get(), original);
+    assert.equal(d.querySelector('th[aria-sort]'), null);
+  } finally { w.close(); }
+});
