@@ -145,9 +145,16 @@
         </label>
         <div class="rankings-scroll" tabindex="0" aria-label="Scroll the seven-day keyword ranking table">
           <table>
-            <caption>Last seven days, Israel time. #1 is the first result. <span id="rankingsSortDate"></span></caption>
+            <caption><strong id="rankingsPrimaryCaption">Original 15 keywords</strong>. Last seven days, Israel time. #1 is the first result. <span id="rankingsSortDate"></span></caption>
             <thead id="rankingsDays"></thead>
             <tbody id="rankingsRows"></tbody>
+          </table>
+        </div>
+        <div id="rankingsAdditional" class="rankings-scroll" tabindex="0" aria-label="Scroll the additional keyword ranking table" hidden>
+          <table>
+            <caption><strong>Additional keywords</strong>. Last seven days, Israel time. #1 is the first result.</caption>
+            <thead id="rankingsAdditionalDays"></thead>
+            <tbody id="rankingsAdditionalRows"></tbody>
           </table>
         </div>
         <details class="rankings-record">
@@ -202,7 +209,7 @@
   <script src="preserve-agent-on-product-switch.js"></script>
   <script src="calendar-view.js?v=20261003-facebook-story1"></script>
   <script src="rankings-data.js?v=20261204-3"></script>
-  <script src="rankings.js?v=20261204-4"></script>
+  <script src="rankings.js?v=20261204-5"></script>
   <script src="glossary-activity-links.js"></script>
   <script src="optimization-opportunities.js"></script>
 </body>
