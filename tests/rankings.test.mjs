@@ -55,7 +55,7 @@ test('observed positions and an explicitly checked absence are distinct and pers
     id('rankingsForm').dispatchEvent(new w.Event('submit', { cancelable: true }));
     assert.equal(d.querySelectorAll('#rankingsRows tr')[0].lastElementChild.textContent, '#8');
     assert.equal(d.querySelector('[data-status=outside]').getAttribute('aria-label'), 'Not in first 50');
-    assert.match(id('rankingsCoverage').textContent, /^2 of 41/);
+    assert.match(id('rankingsCoverage').textContent, /^2 of 42/);
     saved = w.localStorage.getItem(store);
     id('rankingsDate').value = '2026-12-03';
     id('rankingsForm').dispatchEvent(new w.Event('submit', { cancelable: true }));
@@ -63,7 +63,7 @@ test('observed positions and an explicitly checked absence are distinct and pers
   } finally { w.close(); }
   const copy = run({ saved });
   try {
-    assert.match(copy.id('rankingsCoverage').textContent, /^2 of 41/);
+    assert.match(copy.id('rankingsCoverage').textContent, /^2 of 42/);
   } finally { copy.w.close(); }
 });
 test('operations, calendar and rankings remain mutually exclusive', () => {
@@ -94,8 +94,9 @@ test('public directory snapshot is shared and blank dates are not inferred', () 
     assert.equal(data['exit intent'], '#1');
     assert.equal(data['customer reactivation emails'], '#1');
     assert.equal(data['lead generation'], '#29');
-    assert.equal(Object.keys(data).length, 41);
+    assert.equal(data['welcome email'], '#14');
+    assert.equal(Object.keys(data).length, 42);
     assert.equal(Object.hasOwn(data, 'Klaviyo'), false);
-    assert.match(id('rankingsCoverage').textContent, /^41 of 41/);
+    assert.match(id('rankingsCoverage').textContent, /^42 of 42/);
   } finally { w.close(); }
 });
