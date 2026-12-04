@@ -1,11 +1,11 @@
 (() => {
   "use strict";
 
-  const publicSearchKeywords = ["pop up","pop ups","popup","popups","exit intent","exit pop up","email","newsletter","newsletters","spin the wheel","email pop up","email popup","email marketing","email campaigns","email automation","email campaign builder","embedded forms","Shopify email marketing","WooCommerce email marketing","welcome email automation","email segmentation","promotional email campaigns","email signup form","email capture tool","lead generation","email A/B testing","popup generator","website popup builder","exit intent popup","lead capture popup","Shopify popup builder","WordPress popup builder","Wix popup builder","WooCommerce popups","Wix","Poptin","Popup Maker","Popup Builder","conversion rate optimization","welcome email"];
+  const publicSearchKeywords = ["pop up","pop ups","popup","popups","exit intent","exit pop up","email","newsletter","newsletters","spin the wheel","email pop up","email popup","email marketing","email campaign","email campaigns","email automation","email campaign builder","embedded forms","Shopify email marketing","WooCommerce email marketing","welcome email automation","email segmentation","promotional email campaigns","email signup form","email capture tool","lead generation","email A/B testing","popup generator","website popup builder","exit intent popup","lead capture popup","Shopify popup builder","WordPress popup builder","Wix popup builder","WooCommerce popups","Wix","Poptin","Popup Maker","Popup Builder","conversion rate optimization","welcome email"];
   const connectors = [
     {
       id: "claude-poptin-directory",
-      primaryKeywordCount: 15,
+      primaryKeywordCount: 16,
       name: "Poptin - Email Marketing & Pop Ups · Claude connector",
       listing: "https://claude.ai/directory/poptin-email-marketing-pop-ups",
       keywordSource: "https://claude.ai/directory",
@@ -15,7 +15,7 @@
     },
     {
       id: "chatgpt-poptin",
-      primaryKeywordCount: 15,
+      primaryKeywordCount: 16,
       name: "Poptin Email Marketing · ChatGPT plugin",
       listing: "https://chatgpt.com/plugins/plugin_asdk_app_6af4987925088191b9b1d0e197b5476c",
       keywordSource: "https://chatgpt.com/plugins",
@@ -121,7 +121,7 @@
     id("rankingsDays").replaceChildren(header);
     id("rankingsAdditionalDays").replaceChildren(header.cloneNode(true));
     id("rankingsAdditional").hidden = groups[1].length === 0;
-    id("rankingsPrimaryCaption").textContent = groups[1].length ? "Original " + primaryCount + " keywords" : "Keywords";
+    id("rankingsPrimaryCaption").textContent = groups[1].length ? "Primary keywords (" + primaryCount + ")" : "Keywords";
     let recorded = 0;
     const renderRow = keyword => {
       const row = element("tr", "");
