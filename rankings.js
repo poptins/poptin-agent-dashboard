@@ -4,6 +4,8 @@
   const publicSearchKeywords = ["pop up","pop ups","popup","popups","exit intent","exit pop up","email","newsletter","newsletters","spin the wheel","email pop up","email popup","email marketing","email campaign","email campaigns","email automation","email campaign builder","embedded forms","Shopify email marketing","WooCommerce email marketing","welcome email automation","email segmentation","promotional email campaigns","email signup form","email capture tool","lead generation","email A/B testing","popup generator","website popup builder","exit intent popup","lead capture popup","Shopify popup builder","WordPress popup builder","Wix popup builder","WooCommerce popups","Wix","Poptin","Popup Maker","Popup Builder","conversion rate optimization","welcome email"];
   const poptinPluginKeywords = [...publicSearchKeywords, ...["mcp","marketing","forms","analytics"]];
   const chatwayKeywords = ["Customer support","Customer service","Live chat","WhatsApp","Facebook Messenger","Instagram","AI customer support","Helpdesk","WhatsApp Business","Shared inbox","AI chatbot","AI customer service","Chatbot","AI support agent","WhatsApp customer support","Customer support automation","WhatsApp chatbot","Instagram DMs","Email support","Omnichannel customer support","Customer service automation","Support tickets","Support ticketing system","Website live chat","Live chat widget","WhatsApp shared inbox","Instagram inbox","Facebook Messenger inbox","Shared email inbox","Customer messaging","Email","Shopify customer support","Shopify live chat","WordPress live chat","Ecommerce customer support","Help desk","Free live chat","Wix live chat","Tidio","Intercom","LiveChat","Tawk.to","Crisp","Gorgias","Zendesk","JivoChat","Smartsupp","Respond.io","Freshchat","Help Scout","Website chat","Chat widget","Team inbox","Website chatbot","Shared email","WordPress chatbot","WordPress customer support","Shopify chatbot","WordPress","Shopify","Wix","Wix chatbot","Wix customer support","Tawkto","Formilla","3CX","HubSpot","HelpCrunch","Chatra","Shopify Inbox","Reamaze","Chatty","Willdesk","BestChat","Moose","Chatway","customer support software","live chat software","customer service software","helpdesk software","customer support chatbot","instagram customer support","unified inbox","ticketing system","knowledge base"];
+  const poptinPluginImportant = ["Poptin","email marketing","email campaign","email campaigns","email automation","popups","Popup Builder","pop ups","embedded forms","email signup form","email segmentation","Shopify email marketing","Shopify popup builder","exit intent popup","welcome email","lead generation"];
+  const chatwayImportant = ["Chatway","Customer support","Live chat","AI customer support","AI support agent","AI chatbot","Helpdesk","Shared inbox","Omnichannel customer support","Customer support automation","WhatsApp customer support","WhatsApp chatbot","Shopify customer support","Shopify live chat","Support ticketing system"];
   const connectors = [
     {
       id: "claude-poptin-directory",
@@ -27,7 +29,7 @@
     },
     {
       id: "claude-poptin-marketplace",
-      primaryKeywordCount: 16,
+      importantKeywords: poptinPluginImportant,
       name: "Poptin · Claude plugin",
       listing: "https://claude.ai/customize/plugins/id/938c8ed8-700b-4e9a-ba09-49d3d87e8d85%40anthropic-plugin-directory",
       keywordSource: "https://github.com/Poptin-LTD/Poptin-MCP/blob/main/plugins/claude/.claude-plugin/plugin.json",
@@ -37,7 +39,7 @@
     },
     {
       id: "claude-chatway-connector",
-      primaryKeywordCount: 15,
+      importantKeywords: chatwayImportant,
       name: "Chatway Customer Support · Claude connector",
       listing: "https://claude.ai/directory/chatway",
       keywordSource: "https://mcptop.com/server/openai-chatway-customer-support",
@@ -47,7 +49,7 @@
     },
     {
       id: "claude-chatway-plugin",
-      primaryKeywordCount: 15,
+      importantKeywords: chatwayImportant,
       name: "Chatway Customer Support · Claude plugin",
       listing: "https://claude.ai/customize/plugins/id/a599e763-ae43-45bd-8fae-99710ec182dc%40anthropic-plugin-directory",
       keywordSource: "https://github.com/Chatway-app/chatway-mcp-server/blob/main/claude/.claude-plugin/plugin.json",
@@ -57,7 +59,7 @@
     },
     {
       id: "chatgpt-chatway",
-      primaryKeywordCount: 15,
+      importantKeywords: chatwayImportant,
       name: "Chatway Customer Support · ChatGPT plugin",
       listing: "https://chatgpt.com/plugins/plugin_asdk_app_6ac4cc03229c8191a4ee6465d9c514f8",
       keywordSource: "https://mcptop.com/server/openai-chatway-customer-support",
@@ -125,8 +127,9 @@
     const days = Array.from({ length: 7 }, (_, i) => offsetDay(today, i - 6));
     const sortMode = sortInput.value;
     const terms = connector.keywords;
-    const primaryCount = connector.primaryKeywordCount ?? terms.length;
-    const groups = [terms.slice(0, primaryCount), terms.slice(primaryCount)];
+    const important = connector.importantKeywords?.filter(keyword => terms.includes(keyword)) ??
+      terms.slice(0, connector.primaryKeywordCount ?? terms.length);
+    const groups = [important.slice(), terms.filter(keyword => !important.includes(keyword))];
     const sortDay = sortMode !== "original" && [...days].reverse().find(day =>
       day >= connector.start && terms.some(keyword => {
         const value = observation(connector, day, keyword);
@@ -154,7 +157,8 @@
     id("rankingsDays").replaceChildren(header);
     id("rankingsAdditionalDays").replaceChildren(header.cloneNode(true));
     id("rankingsAdditional").hidden = groups[1].length === 0;
-    id("rankingsPrimaryCaption").textContent = groups[1].length ? "Primary keywords (" + primaryCount + ")" : "Keywords";
+    id("rankingsPrimaryCaption").textContent = "Important keywords (" + groups[0].length + ")";
+    id("rankingsAdditionalCaption").textContent = "Less important keywords (" + groups[1].length + ")";
     let recorded = 0;
     const renderRow = keyword => {
       const row = element("tr", "");

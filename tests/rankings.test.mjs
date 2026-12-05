@@ -219,3 +219,32 @@ test('ChatGPT and Claude have distinct daily ranks for the same approved terms',
     assert.match(id('rankingsCoverage').textContent, /^41 of 41/);
   } finally { w.close(); }
 });
+
+test('priority tables express buyer intent without dropping terms or moving competitors up when sorted', () => {
+  const { w, id } = run();
+  const rows = key => Array.from(id(key).querySelectorAll('th'), n => n.textContent);
+  const select = (key) => {
+    id('rankingsConnector').value = key;
+    id('rankingsConnector').dispatchEvent(new w.Event('change'));
+  };
+  try {
+    select('claude-poptin-marketplace');
+    assert.ok(rows('rankingsRows').includes('email campaign'));
+    assert.ok(rows('rankingsRows').includes('email segmentation'));
+    assert.ok(rows('rankingsAdditionalRows').includes('Wix'));
+    assert.equal(new Set([...rows('rankingsRows'), ...rows('rankingsAdditionalRows')]).size, 45);
+    for (const key of ['claude-chatway-connector', 'claude-chatway-plugin', 'chatgpt-chatway']) {
+      w.poptinDirectoryRankings[key]['2026-12-05'].Zendesk = 1;
+      select(key);
+      id('rankingsSort').value = 'best';
+      id('rankingsSort').dispatchEvent(new w.Event('change'));
+      assert.ok(rows('rankingsRows').includes('Chatway'));
+      assert.ok(rows('rankingsRows').includes('WhatsApp customer support'));
+      assert.ok(rows('rankingsAdditionalRows').includes('WhatsApp'));
+      assert.equal(rows('rankingsAdditionalRows')[0], 'Zendesk');
+      assert.equal(new Set([...rows('rankingsRows'), ...rows('rankingsAdditionalRows')]).size, 85);
+      assert.equal(id('rankingsPrimaryCaption').textContent, 'Important keywords (15)');
+      assert.equal(id('rankingsAdditionalCaption').textContent, 'Less important keywords (70)');
+    }
+  } finally { w.close(); }
+});
