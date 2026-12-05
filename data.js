@@ -2,7 +2,7 @@
 // Refresh this file from repository issues, run state, and workflow schedules.
 window.AGENT_DATA = {
   source: "poptins/poptin-agents",
-  lastUpdated: "2026-12-05T00:57:18.651Z",
+  lastUpdated: "2026-12-05T17:58:37.588Z",
   agents: [
     {
       id: "seo",
@@ -17,6 +17,32 @@ window.AGENT_DATA = {
       cadence: "Every 4-5 days + on demand",
       priority: "High",
       activities: [
+        {
+          type: "past",
+          status: "Published",
+          taskType: "publication",
+          title: "Published Poptin article",
+          detail: "Published “FireBox Alternative: Poptin vs FireBox for Popups, Forms, and Lead Capture” as a Poptin article.",
+          date: "2026-12-05T14:37:13Z",
+          url: "https://www.poptin.com/blog/firebox-alternative/",
+          assetLabel: "View Poptin blog post",
+          wordpressPostId: 18405,
+          publicationTaskId: "poptin-wordpress-18405",
+          publicationSource: "poptin"
+        },
+        {
+          type: "past",
+          status: "Published",
+          taskType: "publication",
+          title: "Published Poptin article",
+          detail: "Published “How to Send Email Marketing Campaigns With Hermes Agent and Poptin” as a Poptin article.",
+          date: "2026-12-05T10:40:40Z",
+          url: "https://www.poptin.com/blog/send-email-marketing-campaigns-hermes-agent-poptin/",
+          assetLabel: "View Poptin blog post",
+          wordpressPostId: 18393,
+          publicationTaskId: "poptin-wordpress-18393",
+          publicationSource: "poptin"
+        },
         {
           type: "past",
           status: "Published",
