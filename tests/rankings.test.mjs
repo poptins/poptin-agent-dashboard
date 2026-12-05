@@ -27,21 +27,36 @@ function run({ saved, at = '2026-12-04T22:30:00Z', hash = '#rankings' } = {}) {
   w.eval(source('rankings.js'));
   return { w, d, id, store };
 }
-test('seven manifest terms and seven local dates do not invent earlier positions', () => {
+test('new marketplace listings use exact identities and independent search observations', () => {
   const { w, d, id } = run();
-  try {
-    id('rankingsConnector').value = 'claude-poptin';
+  const select = (key) => {
+    id('rankingsConnector').value = key;
     id('rankingsConnector').dispatchEvent(new w.Event('change'));
-    assert.equal(id('rankingsView').hidden, false);
-    assert.equal(id('operationsView').hidden, true);
-    assert.deepEqual(Array.from(d.querySelectorAll('#rankingsRows th'), n => n.textContent),
-      ['poptin', 'mcp', 'marketing', 'popups', 'forms', 'email', 'analytics']);
-    assert.equal(id('rankingsListing').href, 'https://claude.ai/plugins/id/plugin_015ANqwUMshoK3sVCyWH1SiW');
+    return Object.fromEntries([...d.querySelectorAll('#rankingsRows tr, #rankingsAdditionalRows tr')].map(r =>
+      [r.firstElementChild.textContent, r.lastElementChild.textContent]));
+  };
+  try {
+    const pop = select('claude-poptin-marketplace');
+    assert.equal(Object.keys(pop).length, 45);
+    assert.equal(pop.Poptin, '#1');
+    for (const keyword of ['mcp', 'marketing', 'forms', 'analytics']) assert.equal(pop[keyword], '—');
+    assert.match(id('rankingsListing').href, /938c8ed8-700b-4e9a-ba09-49d3d87e8d85/);
     assert.equal(id('rankingsDate').value, '2026-12-05');
     assert.equal(d.querySelectorAll('#rankingsDays th').length, 8);
-    assert.equal(d.querySelectorAll('[data-status=before]').length, 35);
-    assert.equal(d.querySelectorAll('[data-status=missing]').length, 14);
-    assert.match(id('rankingsCoverage').textContent, /^0 of 7/);
+    assert.equal(d.querySelectorAll('[data-status=before]').length, 270);
+    const connector = select('claude-chatway-connector');
+    assert.equal(id('rankingsListing').pathname, '/directory/chatway');
+    assert.equal(connector.Chatway, '#2');
+    const plugin = select('claude-chatway-plugin');
+    assert.match(id('rankingsListing').href, /a599e763-ae43-45bd-8fae-99710ec182dc/);
+    assert.equal(plugin.Chatway, '#1');
+    const chatgpt = select('chatgpt-chatway');
+    assert.match(id('rankingsListing').href, /plugin_asdk_app_6ac4cc03229c8191a4ee6465d9c514f8/);
+    assert.equal(chatgpt.Chatway, '—');
+    assert.equal(Object.keys(plugin).length, 85);
+    assert.equal(Object.keys(chatgpt).length, 85);
+    assert.equal(chatgpt.Moose, '—');
+    assert.equal(plugin['knowledge base'], '—');
   } finally { w.close(); }
 });
 test('observed positions and an explicitly checked absence are distinct and persist locally', () => {
@@ -144,10 +159,11 @@ test('original and additional terms stay in separate sorted tables', () => {
     assert.equal(keywords(additional)[0], 'exit intent popup');
     assert.ok(!keywords(original).includes('customer reactivation emails'));
     assert.equal(d.querySelectorAll('th[aria-sort=ascending]').length, 2);
-    id('rankingsConnector').value = 'claude-poptin';
+    id('rankingsConnector').value = 'claude-poptin-marketplace';
     id('rankingsConnector').dispatchEvent(new w.Event('change'));
-    assert.equal(id('rankingsAdditional').hidden, true);
-    assert.equal(keywords(original).length, 7);
+    assert.equal(id('rankingsAdditional').hidden, false);
+    assert.equal(keywords(original).length, 16);
+    assert.equal(keywords(additional).length, 29);
   } finally { w.close(); }
 });
 

@@ -2,6 +2,8 @@
   "use strict";
 
   const publicSearchKeywords = ["pop up","pop ups","popup","popups","exit intent","exit pop up","email","newsletter","newsletters","spin the wheel","email pop up","email popup","email marketing","email campaign","email campaigns","email automation","email campaign builder","embedded forms","Shopify email marketing","WooCommerce email marketing","welcome email automation","email segmentation","promotional email campaigns","email signup form","email capture tool","lead generation","email A/B testing","popup generator","website popup builder","exit intent popup","lead capture popup","Shopify popup builder","WordPress popup builder","Wix popup builder","WooCommerce popups","Wix","Poptin","Popup Maker","Popup Builder","conversion rate optimization","welcome email"];
+  const poptinPluginKeywords = [...publicSearchKeywords, ...["mcp","marketing","forms","analytics"]];
+  const chatwayKeywords = ["Customer support","Customer service","Live chat","WhatsApp","Facebook Messenger","Instagram","AI customer support","Helpdesk","WhatsApp Business","Shared inbox","AI chatbot","AI customer service","Chatbot","AI support agent","WhatsApp customer support","Customer support automation","WhatsApp chatbot","Instagram DMs","Email support","Omnichannel customer support","Customer service automation","Support tickets","Support ticketing system","Website live chat","Live chat widget","WhatsApp shared inbox","Instagram inbox","Facebook Messenger inbox","Shared email inbox","Customer messaging","Email","Shopify customer support","Shopify live chat","WordPress live chat","Ecommerce customer support","Help desk","Free live chat","Wix live chat","Tidio","Intercom","LiveChat","Tawk.to","Crisp","Gorgias","Zendesk","JivoChat","Smartsupp","Respond.io","Freshchat","Help Scout","Website chat","Chat widget","Team inbox","Website chatbot","Shared email","WordPress chatbot","WordPress customer support","Shopify chatbot","WordPress","Shopify","Wix","Wix chatbot","Wix customer support","Tawkto","Formilla","3CX","HubSpot","HelpCrunch","Chatra","Shopify Inbox","Reamaze","Chatty","Willdesk","BestChat","Moose","Chatway","customer support software","live chat software","customer service software","helpdesk software","customer support chatbot","instagram customer support","unified inbox","ticketing system","knowledge base"];
   const connectors = [
     {
       id: "claude-poptin-directory",
@@ -24,13 +26,44 @@
       start: "2026-12-04",
     },
     {
-      id: "claude-poptin",
-      name: "Poptin · Claude plugin (separate listing)",
-      source: "Exact Claude plugin listing. The public connector’s rankings do not apply to this plugin. Keywords come from Poptin’s public plugin manifest.",
-      listing: "https://claude.ai/plugins/id/plugin_015ANqwUMshoK3sVCyWH1SiW",
+      id: "claude-poptin-marketplace",
+      primaryKeywordCount: 16,
+      name: "Poptin · Claude plugin",
+      listing: "https://claude.ai/customize/plugins/id/938c8ed8-700b-4e9a-ba09-49d3d87e8d85%40anthropic-plugin-directory",
       keywordSource: "https://github.com/Poptin-LTD/Poptin-MCP/blob/main/plugins/claude/.claude-plugin/plugin.json",
-      keywords: ["poptin", "mcp", "marketing", "popups", "forms", "email", "analytics"],
-      start: "2026-12-04",
+      keywords: poptinPluginKeywords,
+      source: "Public Claude Directory search for the exact marketplace plugin. Tracks the existing Poptin search terms plus its published plugin manifest keywords.",
+      start: "2026-12-05",
+    },
+    {
+      id: "claude-chatway-connector",
+      primaryKeywordCount: 15,
+      name: "Chatway Customer Support · Claude connector",
+      listing: "https://claude.ai/directory/chatway",
+      keywordSource: "https://mcptop.com/server/openai-chatway-customer-support",
+      keywords: chatwayKeywords,
+      source: "Public Claude Directory search for the Chatway connector. Queries use the published ChatGPT metadata terms and Chatway Claude plugin manifest, not MCPTop placement.",
+      start: "2026-12-05",
+    },
+    {
+      id: "claude-chatway-plugin",
+      primaryKeywordCount: 15,
+      name: "Chatway Customer Support · Claude plugin",
+      listing: "https://claude.ai/customize/plugins/id/a599e763-ae43-45bd-8fae-99710ec182dc%40anthropic-plugin-directory",
+      keywordSource: "https://github.com/Chatway-app/chatway-mcp-server/blob/main/claude/.claude-plugin/plugin.json",
+      keywords: chatwayKeywords,
+      source: "Public Claude Directory search for the separate Chatway plugin. Queries use published Chatway keywords from MCPTop and the Claude plugin manifest.",
+      start: "2026-12-05",
+    },
+    {
+      id: "chatgpt-chatway",
+      primaryKeywordCount: 15,
+      name: "Chatway Customer Support · ChatGPT plugin",
+      listing: "https://chatgpt.com/plugins/plugin_asdk_app_6ac4cc03229c8191a4ee6465d9c514f8",
+      keywordSource: "https://mcptop.com/server/openai-chatway-customer-support",
+      keywords: chatwayKeywords,
+      source: "Public ChatGPT Plugins search for the Chatway plugin. Terms include all 75 MCPTop listing keywords plus distinct Chatway Claude manifest search phrases. These are search positions, not MCPTop placement.",
+      start: "2026-12-05",
     },
   ];
   const dayFormat = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jerusalem", year: "numeric", month: "2-digit", day: "2-digit" });
@@ -148,7 +181,7 @@
     id("rankingsAdditionalRows").replaceChildren(...groups[1].map(renderRow));
     id("rankingsListing").href = connector.listing;
     id("rankingsKeywords").href = connector.keywordSource;
-    id("rankingsKeywords").textContent = connector.primaryKeywordCount ? "Search source" : "Keyword source";
+    id("rankingsKeywords").textContent = connector.id === "claude-poptin-directory" || connector.id === "chatgpt-poptin" ? "Search source" : "Keyword source";
     id("rankingsSource").textContent = connector.source + " Tracking window begins " + connector.start + ".";
     id("rankingsCoverage").textContent = recorded + " of " + terms.length + " searches measured today. 50+ means not in the first 50 results; Not found means absent from the returned results; — means no observation.";
     dateInput.max = today;

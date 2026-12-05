@@ -1,4 +1,4 @@
-// Shared daily snapshots from the public Claude Directory search.
+// Shared daily snapshots from the public Claude and ChatGPT directories.
 window.poptinDirectoryRankings = {
   "claude-poptin-directory": {
     "2026-12-04": {
@@ -90,6 +90,21 @@ window.poptinDirectoryRankings = {
       "conversion rate optimization": 3,
       "welcome email": 4,
       "email campaign": 1
+    }
+  },
+  "claude-poptin-marketplace": {
+    "2026-12-05": {
+      "Poptin": 1
+    }
+  },
+  "claude-chatway-connector": {
+    "2026-12-05": {
+      "Chatway": 2
+    }
+  },
+  "claude-chatway-plugin": {
+    "2026-12-05": {
+      "Chatway": 1
     }
   }
 };
