@@ -24,6 +24,16 @@ function run({ saved, at = '2026-12-04T22:30:00Z', hash = '#rankings' } = {}) {
     id('calendarViewButton').setAttribute('aria-pressed', String(!id('calendarView').hidden));
   };
   w.eval(source('rankings-data.js'));
+  // Daily production updates must not change the test clock's fixture.
+  const published = w.poptinDirectoryRankings;
+  w.poptinDirectoryRankings = {
+    'claude-poptin-directory': { '2026-12-04': published['claude-poptin-directory']['2026-12-04'] },
+    'chatgpt-poptin': { '2026-12-04': published['chatgpt-poptin']['2026-12-04'] },
+    'claude-poptin-marketplace': { '2026-12-05': { Poptin: 1 } },
+    'claude-chatway-connector': { '2026-12-05': { Chatway: 2 } },
+    'claude-chatway-plugin': { '2026-12-05': { Chatway: 1 } },
+    'chatgpt-chatway': { '2026-12-05': { Chatway: 1 } },
+  };
   w.eval(source('rankings.js'));
   return { w, d, id, store };
 }
@@ -52,7 +62,7 @@ test('new marketplace listings use exact identities and independent search obser
     assert.equal(plugin.Chatway, '#1');
     const chatgpt = select('chatgpt-chatway');
     assert.match(id('rankingsListing').href, /plugin_asdk_app_6ac4cc03229c8191a4ee6465d9c514f8/);
-    assert.equal(chatgpt.Chatway, '—');
+    assert.equal(chatgpt.Chatway, '#1');
     assert.equal(Object.keys(plugin).length, 85);
     assert.equal(Object.keys(chatgpt).length, 85);
     assert.equal(chatgpt.Moose, '—');

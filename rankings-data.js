@@ -106,5 +106,10 @@ window.poptinDirectoryRankings = {
     "2026-12-05": {
       "Chatway": 1
     }
+  },
+  "chatgpt-chatway": {
+    "2026-12-05": {
+      "Chatway": 1
+    }
   }
 };
