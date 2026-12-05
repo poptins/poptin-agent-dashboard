@@ -2,7 +2,7 @@
 // Refresh this file from repository issues, run state, and workflow schedules.
 window.AGENT_DATA = {
   source: "poptins/poptin-agents",
-  lastUpdated: "2026-12-04T08:36:28.784Z",
+  lastUpdated: "2026-12-05T00:57:18.651Z",
   agents: [
     {
       id: "seo",
@@ -17,6 +17,19 @@ window.AGENT_DATA = {
       cadence: "Every 4-5 days + on demand",
       priority: "High",
       activities: [
+        {
+          type: "past",
+          status: "Published",
+          taskType: "publication",
+          title: "Published Poptin article",
+          detail: "Published “Best AI Agents for Sending Email Marketing Campaigns” as a Poptin article.",
+          date: "2026-12-04T19:45:49Z",
+          url: "https://www.poptin.com/blog/best-ai-agents-for-email-marketing-campaigns/",
+          assetLabel: "View Poptin blog post",
+          wordpressPostId: 18387,
+          publicationTaskId: "poptin-wordpress-18387",
+          publicationSource: "poptin"
+        },
         {
           type: "past",
           status: "Published",
