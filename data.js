@@ -2,7 +2,7 @@
 // Refresh this file from repository issues, run state, and workflow schedules.
 window.AGENT_DATA = {
   source: "poptins/poptin-agents",
-  lastUpdated: "2026-12-05T17:58:37.588Z",
+  lastUpdated: "2026-12-06T07:30:59.398Z",
   agents: [
     {
       id: "seo",
@@ -17,6 +17,19 @@ window.AGENT_DATA = {
       cadence: "Every 4-5 days + on demand",
       priority: "High",
       activities: [
+        {
+          type: "past",
+          status: "Published",
+          taskType: "publication",
+          title: "Published Poptin article",
+          detail: "Published “Progressive Profiling Forms: How to Grow Your Email List Without Asking Too Much Too Soon” as a Poptin article.",
+          date: "2026-12-06T07:00:00Z",
+          url: "https://www.poptin.com/blog/progressive-profiling-forms/",
+          assetLabel: "View Poptin blog post",
+          wordpressPostId: 18400,
+          publicationTaskId: "poptin-wordpress-18400",
+          publicationSource: "poptin"
+        },
         {
           type: "past",
           status: "Published",
