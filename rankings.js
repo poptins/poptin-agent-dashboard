@@ -221,6 +221,64 @@
     }
   }
 
+  window.refreshSelectedRanking = async () => {
+    const refresh = id("refreshButton");
+    const status = id("rankingsRefreshStatus");
+    if (!refresh || !status || refresh.disabled || view.hidden) return;
+    const target = getConnector();
+    const tokenKey = "rankingsGithubToken";
+    const repoApi = "https://api.github.com/repos/poptins/poptin-agent-dashboard";
+    const workflow = repoApi + "/actions/workflows/refresh-rankings.yml";
+    let token = sessionStorage.getItem(tokenKey);
+    const authHelp = "Use a fine-grained GitHub token for poptin-agent-dashboard with Actions: Read and write. It stays in this browser session.";
+    if (!token) token = window.prompt(authHelp)?.trim();
+    if (!token) { status.textContent = "Ranking check not started."; return; }
+    const headers = {"Accept":"application/vnd.github+json","Authorization":"Bearer " + token,"X-GitHub-Api-Version":"2022-11-28"};
+    const requestId = crypto.randomUUID();
+    const expectedTitle = "Ranking " + target.id + " · " + requestId;
+    refresh.disabled = true;
+    refresh.textContent = "↻ Checking rankings…";
+    status.textContent = "Starting a ranking check for " + target.name + "…";
+    try {
+      const response = await fetch(workflow + "/dispatches", {
+        method: "POST", headers: {...headers,"Content-Type":"application/json"},
+        body: JSON.stringify({ref:"main",inputs:{connector:target.id,request_id:requestId}})
+      });
+      if (!response.ok) {
+        if (response.status === 401 || response.status === 403) sessionStorage.removeItem(tokenKey);
+        throw Error("GitHub did not start the check (" + response.status + "). " + authHelp);
+      }
+      sessionStorage.setItem(tokenKey, token);
+      const fetchRuns = async () => {
+        const r = await fetch(workflow + "/runs?event=workflow_dispatch&per_page=15", {headers,cache:"no-store"});
+        if (!r.ok) throw Error("GitHub accepted the request, but the run status is unavailable.");
+        return (await r.json()).workflow_runs?.find(run => run.display_title === expectedTitle);
+      };
+      for (let i=0; i<140; i++) {
+        const run = await fetchRuns();
+        if (run?.status === "completed") {
+          if (run.conclusion !== "success") throw Error("Could not complete the check for " + target.name + ". Existing ranks were kept wherever no new measurement was verified.");
+          const snapshot = await fetch(repoApi + "/contents/rankings-data.js?ref=main", {headers:{...headers,Accept:"application/vnd.github.raw+json"},cache:"no-store"});
+          const prefix = "window.poptinDirectoryRankings = ";
+          const data = (await snapshot.text()).trimEnd();
+          if (!snapshot.ok || !data.startsWith(prefix) || !data.endsWith(";")) throw Error("The check finished, but the published snapshot couldn’t be loaded.");
+          window.poptinDirectoryRankings = JSON.parse(data.slice(prefix.length,-1));
+          render();
+          status.textContent = "Ranking check finished for " + target.name + ". Unverified searches kept their prior observations.";
+          return;
+        }
+        status.textContent = (run?.status === "in_progress" ? "Checking " : "Queued: ") + target.name;
+        await new Promise(resolve=>setTimeout(resolve,8000));
+      }
+      status.textContent = "GitHub accepted the check for " + target.name + "; it may still be running.";
+    } catch (error) {
+      status.textContent = error.message || "The new ranking check could not be verified.";
+    } finally {
+      refresh.disabled = false;
+      refresh.textContent = "↻ Refresh";
+    }
+  };
+
   connectorInput.replaceChildren(...connectors.map(c => option(c.id, c.name)));
   positionInput.replaceChildren(option("", "Choose a result"), ...Array.from({ length: 50 }, (_, i) => option(String(i + 1), "#" + (i + 1))), option("outside", "Not in first 50"));
   connectorInput.addEventListener("change", pickConnector);

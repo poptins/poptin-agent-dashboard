@@ -1,0 +1,93 @@
+name: Refresh one connector ranking
+run-name: Ranking ${{ inputs.connector }} · ${{ inputs.request_id }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      connector:
+        type: choice
+        required: true
+        options:
+          - claude-poptin-directory
+          - chatgpt-poptin
+          - claude-poptin-marketplace
+          - claude-chatway-connector
+          - claude-chatway-plugin
+          - chatgpt-chatway
+      request_id:
+        type: string
+        required: true
+
+concurrency:
+  group: ranking-refresh
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  collect:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install public catalog browser
+        run: |
+          npm install --no-save --package-lock=false --ignore-scripts playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Measure selected listing only
+        env:
+          RANK_VIEW: ${{ inputs.connector }}
+        run: node scripts/collect-one-ranking.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ranking-observations
+          path: ranking-observations.json
+          retention-days: 1
+  publish:
+    needs: collect
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: ranking-observations
+      - name: Merge verified observations without overwriting concurrent updates
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RANK_VIEW: ${{ inputs.connector }}
+        run: node scripts/publish-one-ranking.mjs
+  deploy:
+    needs: publish
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - uses: actions/deploy-pages@v4
+        id: deploy

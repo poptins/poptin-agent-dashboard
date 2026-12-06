@@ -67,15 +67,24 @@ Interview Publishing and Monthly Product Updates are Poptin-only workflow refere
 
 ## Connector keyword rankings
 
-The **Rankings** view compares the last seven calendar dates in Asia/Jerusalem.
-It starts December 4, 2026 with the seven declared keywords in Poptin’s public
-Claude plugin manifest. The metric is the plugin’s position in signed-in Claude
-**Plugins** search for an exact query, not the overall developer-portal rank.
-A missing observation does not mean the plugin did not appear. “50+” is shown
-only when someone records that it did not appear in the checked results.
+Rankings shows the last seven dates in Asia/Jerusalem for the exact selected
+public Claude or ChatGPT plugin/connector listing. Missing is not proof of absence.
+The existing daily collectors publish shared observations to `rankings-data.js`.
 
-Manual observations live in browser local storage; no account details, private
-search results or cookies are sent to GitHub Pages. There is no automated
-collector or shared ranking history until a reliable, authorized source for the
-exact plugin is available. The public Claude Marketplace search is not used as
-a substitute for the in-app measurement.
+From Rankings, the dashboard’s **Refresh** button dispatches
+`refresh-rankings.yml` for just the selected view. The workflow checks its approved
+keywords against the signed-out public directory, writes only settled observations
+for that view, preserves history and all other views, then redeploys Pages. It stops
+on access restrictions or repeated unsettled searches, without any sign-in or
+challenge workaround. A partial run publishes verified values only; unknowns do
+not overwrite previous observations.
+
+For on-demand refresh, a user needs a fine-grained GitHub credential scoped to the
+dashboard repository with Actions: Read and write. The browser keeps it only for
+the current session and sends it only to GitHub's API. No credential is required
+to view the published snapshot. Refresh outside Rankings still updates dashboard
+activity only. The operators should verify one live run for each catalog before
+relying on this workflow; the offline tests cover target scope, dates and snapshot
+preservation, not whether a particular GitHub runner can access the catalogs.
+
+Manual observations remain browser-local and are not uploaded.
