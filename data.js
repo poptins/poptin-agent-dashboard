@@ -2,7 +2,7 @@
 // Refresh this file from repository issues, run state, and workflow schedules.
 window.AGENT_DATA = {
   source: "poptins/poptin-agents",
-  lastUpdated: "2026-12-06T07:30:59.398Z",
+  lastUpdated: "2026-12-06T17:08:15.188Z",
   agents: [
     {
       id: "seo",
@@ -17,6 +17,19 @@ window.AGENT_DATA = {
       cadence: "Every 4-5 days + on demand",
       priority: "High",
       activities: [
+        {
+          type: "past",
+          status: "Published",
+          taskType: "publication",
+          title: "Published Poptin article",
+          detail: "Published “Top 10 SMS Popups Examples and How to Implement Them” as a Poptin article.",
+          date: "2026-12-06T10:00:00Z",
+          url: "https://www.poptin.com/blog/top-10-sms-popups-examples-and-how-to-implement-them/",
+          assetLabel: "View Poptin blog post",
+          wordpressPostId: 16820,
+          publicationTaskId: "poptin-wordpress-16820",
+          publicationSource: "poptin"
+        },
         {
           type: "past",
           status: "Published",
@@ -1521,6 +1534,19 @@ window.AGENT_DATA = {
       cadence: "Weekly, Sundays at 09:00 IDT",
       priority: "Medium",
       activities: [
+        {
+          type: "past",
+          status: "Published",
+          taskType: "publication",
+          title: "Published Poptin Academy guide",
+          detail: "Published “Protect Your Sender Reputation With a Practical Email Deliverability Workflow” as a Poptin Academy guide.",
+          date: "2026-12-06T14:54:28Z",
+          url: "https://www.poptin.com/academy/guides/protect-your-sender-reputation-with-a-practical-email-deliverability-workflow/",
+          assetLabel: "View Academy guide",
+          wordpressPostId: 461681,
+          publicationTaskId: "poptin academy-wordpress-461681",
+          publicationSource: "poptin academy"
+        },
         {
           type: "past",
           status: "Published",
