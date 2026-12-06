@@ -248,3 +248,38 @@ test('priority tables express buyer intent without dropping terms or moving comp
     }
   } finally { w.close(); }
 });
+
+test('Refresh dispatches only the selected view and renders fresh positions without leaving Rankings', async () => {
+  const {w,d,id}=run({at:'2026-12-06T09:30:00Z'});
+  try {
+    id('rankingsConnector').value='claude-chatway-plugin';
+    id('rankingsConnector').dispatchEvent(new w.Event('change'));
+    w.sessionStorage.setItem('rankingsGithubToken','test-fixture');
+    const calls=[];
+    w.fetch=async (url,options)=>{
+      calls.push([url,options.method??'GET']);
+      if (url.endsWith('/dispatches')) {
+        const request=JSON.parse(options.body);
+        assert.equal(request.inputs.connector,'claude-chatway-plugin');
+        w.fixtureName='Ranking claude-chatway-plugin · '+request.inputs.request_id;
+        assert.equal(request.ref,'main');
+        return {ok:true};
+      }
+      if (url.includes('/runs?')) return {ok:true,json:async()=>({workflow_runs:[
+        {display_title:'Unrelated job',status:'queued'},
+        {display_title:w.fixtureName,status:'completed',conclusion:'success',id:9}
+      ]})};
+      return {ok:true,text:async()=>'window.poptinDirectoryRankings = '+JSON.stringify({
+        ...w.poptinDirectoryRankings,
+        'claude-chatway-plugin':{'2026-12-05':{Chatway:1},'2026-12-06':{Chatway:2}}
+      })+';\n'};
+    };
+    await w.refreshSelectedRanking();
+    assert.equal(calls.length,3);
+    assert.match(id('rankingsRefreshStatus').textContent,/finished for Chatway Customer Support/);
+    assert.equal(id('rankingsConnector').value,'claude-chatway-plugin');
+    assert.equal(w.location.hash,'#rankings');
+    assert.equal([...d.querySelectorAll('#rankingsRows tr')].find(row=>row.firstElementChild.textContent==='Chatway').lastElementChild.textContent,'#2');
+    assert.equal(id('refreshButton').disabled,false);
+  } finally { w.close(); }
+});
