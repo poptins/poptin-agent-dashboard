@@ -21,3 +21,9 @@
 .rankings-record { margin: 20px 0 0; }
 .rankings-record summary { font-weight: 700; cursor: pointer; }
 .rankings-record form { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; }
+
+.rankings-has-delta { white-space: nowrap; }
+.rankings-delta { margin-inline-start: .4em; font-size: .72em; font-weight: 700; }
+.rankings-delta[data-direction="up"] { color: var(--green); }
+.rankings-delta[data-direction="down"] { color: #a61b26; }
+body.dark .rankings-delta[data-direction="down"] { color: #fca5a5; }

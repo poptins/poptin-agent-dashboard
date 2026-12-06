@@ -176,6 +176,22 @@
         cell.dataset.status = before ? "before" : found ? "ranked" : outside || absent ? "outside" : "missing";
         cell.title = label;
         cell.setAttribute("aria-label", label);
+        if (day === today && found) {
+          const yesterday = offsetDay(today, -1);
+          const previous = observation(connector, yesterday, keyword);
+          if (yesterday >= connector.start && isRank(previous) && previous !== rank) {
+            const delta = previous - rank;
+            const badge = element("small", delta > 0 ? "+" + delta : String(delta));
+            const movement = (delta > 0 ? "Up " : "Down ") + Math.abs(delta) + " from rank " + previous + " yesterday";
+            badge.className = "rankings-delta";
+            badge.dataset.direction = delta > 0 ? "up" : "down";
+            badge.setAttribute("aria-hidden", "true");
+            cell.classList.add("rankings-has-delta");
+            cell.title = label + ". " + movement;
+            cell.setAttribute("aria-label", cell.title);
+            cell.append(badge);
+          }
+        }
         if (day === today && (found || outside || absent)) recorded++;
         row.append(cell);
       }

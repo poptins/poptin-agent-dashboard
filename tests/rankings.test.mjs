@@ -78,7 +78,7 @@ test('observed positions and an explicitly checked absence are distinct and pers
     id('rankingsKeyword').value = 'email';
     id('rankingsPosition').value = 'outside';
     id('rankingsForm').dispatchEvent(new w.Event('submit', { cancelable: true }));
-    assert.equal(d.querySelectorAll('#rankingsRows tr')[0].lastElementChild.textContent, '#8');
+    assert.equal(d.querySelectorAll('#rankingsRows tr')[0].lastElementChild.firstChild.nodeValue, '#8');
     assert.equal(d.querySelector('[data-status=outside]').getAttribute('aria-label'), 'Not in first 50');
     assert.match(id('rankingsCoverage').textContent, /^2 of 41/);
     saved = w.localStorage.getItem(store);
@@ -247,4 +247,27 @@ test('priority tables express buyer intent without dropping terms or moving comp
       assert.equal(id('rankingsAdditionalCaption').textContent, 'Less important keywords (70)');
     }
   } finally { w.close(); }
+});
+
+test('Small changes appear only in today’s rank cell on both keyword tables', () => {
+  const {w,d,id}=run({at:'2026-12-06T10:00:00Z'});
+  try {
+    const key='claude-poptin-directory';
+    w.poptinDirectoryRankings[key]['2026-12-05']={'pop up':2,'pop ups':1,popup:4,popups:'outside','welcome email':3};
+    w.poptinDirectoryRankings[key]['2026-12-06']={'pop up':1,'pop ups':2,popup:4,popups:5,'welcome email':2};
+    id('rankingsConnector').dispatchEvent(new w.Event('change'));
+    assert.equal(d.querySelectorAll('#rankingsDays th').length,8);
+    const row=q=>[...d.querySelectorAll('#rankingsRows tr,#rankingsAdditionalRows tr')]
+      .find(row=>row.firstElementChild.textContent===q);
+    for(const [q,num,dir] of [['pop up','+1','up'],['pop ups','-1','down'],['welcome email','+1','up']]) {
+      const cells=row(q).children;
+      const latest=row(q).lastElementChild;
+      const badge=latest.querySelector('small.rankings-delta');
+      assert.equal(badge.textContent,num);
+      assert.equal(badge.dataset.direction,dir);
+      assert.match(latest.getAttribute('aria-label'),/from rank.*yesterday/);
+      assert.equal(cells[cells.length-2].querySelector('.rankings-delta'),null);
+    }
+    for(const q of ['popup','popups','email']) assert.equal(row(q).lastElementChild.querySelector('.rankings-delta'),null);
+  } finally {w.close();}
 });
