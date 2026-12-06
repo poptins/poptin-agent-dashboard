@@ -269,7 +269,7 @@ test('Refresh dispatches only the selected view and renders fresh positions with
         {display_title:'Unrelated job',status:'queued'},
         {display_title:w.fixtureName,status:'completed',conclusion:'success',id:9}
       ]})};
-      return {ok:true,text:async()=>'window.poptinDirectoryRankings = '+JSON.stringify({
+      return {ok:true,text:async()=>'// Shared daily snapshots.\nwindow.poptinDirectoryRankings = '+JSON.stringify({
         ...w.poptinDirectoryRankings,
         'claude-chatway-plugin':{'2026-12-05':{Chatway:1},'2026-12-06':{Chatway:2}}
       })+';\n'};

@@ -261,8 +261,9 @@
           const snapshot = await fetch(repoApi + "/contents/rankings-data.js?ref=main", {headers:{...headers,Accept:"application/vnd.github.raw+json"},cache:"no-store"});
           const prefix = "window.poptinDirectoryRankings = ";
           const data = (await snapshot.text()).trimEnd();
-          if (!snapshot.ok || !data.startsWith(prefix) || !data.endsWith(";")) throw Error("The check finished, but the published snapshot couldn’t be loaded.");
-          window.poptinDirectoryRankings = JSON.parse(data.slice(prefix.length,-1));
+          const start = data.indexOf(prefix);
+          if (!snapshot.ok || start < 0 || !data.endsWith(";")) throw Error("The check finished, but the published snapshot couldn’t be loaded.");
+          window.poptinDirectoryRankings = JSON.parse(data.slice(start+prefix.length,-1));
           render();
           status.textContent = "Ranking check finished for " + target.name + ". Unverified searches kept their prior observations.";
           return;

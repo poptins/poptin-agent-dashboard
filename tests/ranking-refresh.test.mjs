@@ -9,8 +9,10 @@ test('only the six approved targets have fixed, unique query sets',()=>{
 });
 test('on-demand publication changes the selected view and measured terms only',()=>{
   const original={'chatgpt-poptin':{'2026-12-05':{email:4},'2026-12-06':{email:9,popup:2}},'chatgpt-chatway':{'2026-12-06':{'Chatway':1}}};
-  const text=mergeSnapshot(prefix+JSON.stringify(original)+';\n',{id:'chatgpt-poptin',day:'2026-12-06',ranks:{email:7}});
-  const end=JSON.parse(text.trimEnd().slice(prefix.length,-1));
+  const header='// Shared daily snapshots.\n';
+  const text=mergeSnapshot(header+prefix+JSON.stringify(original)+';\n',{id:'chatgpt-poptin',day:'2026-12-06',ranks:{email:7}});
+  assert.ok(text.startsWith(header));
+  const end=JSON.parse(text.trimEnd().slice(header.length+prefix.length,-1));
   assert.deepEqual(end,{'chatgpt-poptin':{'2026-12-05':{email:4},'2026-12-06':{email:7,popup:2}},'chatgpt-chatway':{'2026-12-06':{'Chatway':1}}});
   assert.throws(()=>mergeSnapshot(text,{id:'chatgpt-poptin',day:'2026-12-06',ranks:{'unapproved query':2}}));
   assert.throws(()=>mergeSnapshot(text,{id:'chatgpt-poptin',day:'2026-12-06',ranks:{email:0}}));

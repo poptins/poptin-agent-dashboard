@@ -18,7 +18,7 @@ try {
   await page.goto(view.base, {waitUntil:'domcontentloaded', timeout:20000});
   const search = claude
     ? page.getByRole('textbox', {name:'Search plugins & connectors'})
-    : page.getByRole('textbox', {name:'Search plugins'}).or(page.getByRole('searchbox', {name:'Search plugins'})).or(page.getByPlaceholder('Search plugins', {exact:true}));
+    : page.getByRole('searchbox', {name:'Search plugins'});
   await search.waitFor({timeout:15000});
   let consecutiveMisses = 0;
   for (const term of view.keywords) {
@@ -39,12 +39,13 @@ try {
         let urls;
         let total;
         if (claude) {
-          const texts=[...main.querySelectorAll('p,[role=status],[aria-live]')].filter(visible).map(el=>el.textContent.trim());
-          const matching = texts.map(t=>t.match(/^(?:showing\s+)?(\d+)\s+(?:search\s+)?results?\s+for\s+(.+)$/i)).find(m=>m && norm(m[2].replace(/^[“"'‘]|[”"'’]$/g,''))===norm(term));
+          const texts=[...main.querySelectorAll('*')].filter(el=>!el.children.length&&visible(el)).map(el=>el.textContent.trim());
+          const matching = texts.map(t=>t.match(/^(?:showing\s+)?(\d+)\s+(?:search\s+)?results?\s+matching\s+(.+)$/i)).find(m=>m && norm(m[2].replace(/^[“"'‘]|[”"'’]$/g,''))===norm(term));
           if (!matching) return null;
           total=Number(matching[1]);
-          total=Number(match[1]);
-          urls=[...main.querySelectorAll('[class*="group/card"]')].filter(visible).map(el=>[...(el.matches('a[href]')?[el]:[]),...el.querySelectorAll('a[href]')].find(a=>/^\/(directory\/[^/]+|customize\/plugins\/id\/[^/]+)$/.test(asUrl(a).pathname))).filter(Boolean).map(asUrl);
+          const cards=[...main.querySelectorAll('[class*="group/card"]')].filter(visible).map(el=>[...(el.matches('a[href]')?[el]:[]),...el.querySelectorAll('a[href]')].find(a=>/^\/(directory\/[^/]+|customize\/plugins\/id\/[^/]+)$/.test(asUrl(a).pathname)));
+          if (cards.some(card=>!card)) return null;
+          urls=cards.map(asUrl);
         } else {
           if (norm(new URL(location.href).searchParams.get('q') ?? '') !== norm(term)) return null;
           urls=[...main.querySelectorAll('a[href]')].filter(visible).map(asUrl).filter(u=>/^\/plugins\/plugin_[^/]+$/.test(u.pathname));

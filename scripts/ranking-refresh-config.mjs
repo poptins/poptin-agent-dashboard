@@ -24,12 +24,13 @@ export function dayAt(timestamp) {
   return parts.year + '-' + parts.month + '-' + parts.day;
 }
 export function mergeSnapshot(raw, observation) {
-  if (!raw.startsWith(prefix) || !raw.trimEnd().endsWith(';')) throw new Error('Unexpected snapshot format');
-  const state = JSON.parse(raw.trimEnd().slice(prefix.length,-1));
+  const start = raw.indexOf(prefix);
+  if (start < 0 || !/^(?:\/\/[^\n]*\n|\s)*$/.test(raw.slice(0,start)) || !raw.trimEnd().endsWith(';')) throw new Error('Unexpected snapshot format');
+  const state = JSON.parse(raw.trimEnd().slice(start+prefix.length,-1));
   const view = getView(observation.id);
   if (!state[view.id] || !/^\d{4}-\d{2}-\d{2}$/.test(observation.day)) throw new Error('Unexpected snapshot target');
   const ranks = Object.entries(observation.ranks);
   if (!ranks.length || ranks.some(([q,n])=>!view.keywords.includes(q) || !((Number.isInteger(n) && n >= 1 && n <= 50) || n === 'outside' || n === 'absent'))) throw new Error('Invalid observations');
   state[view.id][observation.day] = { ...state[view.id][observation.day], ...observation.ranks };
-  return prefix + JSON.stringify(state,null,2) + ';\n';
+  return raw.slice(0,start) + prefix + JSON.stringify(state,null,2) + ';\n';
 }
