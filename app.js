@@ -518,6 +518,10 @@ function renderDashboard() {
 
 $("#agentSearch").addEventListener("input", event => renderAgents(event.target.value));
 $("#refreshButton").addEventListener("click", async () => {
+  if ($("#rankingsView") && !$("#rankingsView").hidden && window.refreshSelectedRanking) {
+    await window.refreshSelectedRanking();
+    return;
+  }
   const button = $("#refreshButton");
   button.disabled = true;
   button.textContent = "↻ Refreshing…";
