@@ -2,7 +2,7 @@
 // Refresh this file from repository issues, run state, and workflow schedules.
 window.AGENT_DATA = {
   source: "poptins/poptin-agents",
-  lastUpdated: "2026-12-06T17:08:15.188Z",
+  lastUpdated: "2026-12-07T08:09:11.117Z",
   agents: [
     {
       id: "seo",
@@ -17,6 +17,19 @@ window.AGENT_DATA = {
       cadence: "Every 4-5 days + on demand",
       priority: "High",
       activities: [
+        {
+          type: "past",
+          status: "Published",
+          taskType: "publication",
+          title: "Published Poptin article",
+          detail: "Published “9 Best Exit Intent Popup Software Options for 2026” as a Poptin article.",
+          date: "2026-12-07T06:00:00Z",
+          url: "https://www.poptin.com/blog/exit-intent-popup-software/",
+          assetLabel: "View Poptin blog post",
+          wordpressPostId: 16207,
+          publicationTaskId: "poptin-wordpress-16207",
+          publicationSource: "poptin"
+        },
         {
           type: "past",
           status: "Published",
