@@ -125,6 +125,9 @@ window.poptinDirectoryRankings = {
       "Popup Builder": 3,
       "conversion rate optimization": 6,
       "welcome email": 14
+    },
+    "2026-12-07": {
+      "email signup form": 10
     }
   },
   "chatgpt-poptin": {
@@ -342,6 +345,9 @@ window.poptinDirectoryRankings = {
       "Popup Builder": "absent",
       "conversion rate optimization": "absent",
       "welcome email": "absent"
+    },
+    "2026-12-07": {
+      "email signup form": "outside"
     }
   },
   "claude-chatway-connector": {
