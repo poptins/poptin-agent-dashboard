@@ -1,0 +1,77 @@
+name: Claude rankings daily
+
+on:
+  schedule:
+    - cron: '30 8 * * *'
+      timezone: 'Asia/Jerusalem'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: claude-daily-rankings
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    if: vars.CLAUDE_RANKINGS_SCHEDULE_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --package-lock=false --ignore-scripts playwright@1.56.1
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/collect-claude-rankings.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: claude-ranking-observations
+          path: claude-ranking-observations.json
+          if-no-files-found: error
+          retention-days: 1
+  publish:
+    needs: collect
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: claude-ranking-observations
+      - run: node scripts/publish-claude-rankings.mjs
+        env:
+          GH_TOKEN: ${{ github.token }}
+  deploy:
+    needs: publish
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - uses: actions/deploy-pages@v4
+        id: deployment

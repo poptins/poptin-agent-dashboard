@@ -79,3 +79,19 @@ search results or cookies are sent to GitHub Pages. There is no automated
 collector or shared ranking history until a reliable, authorized source for the
 exact plugin is available. The public Claude Marketplace search is not used as
 a substitute for the in-app measurement.
+
+### Claude daily collector (staged)
+
+The dedicated GitHub Actions job is scheduled for 08:30 Asia/Jerusalem.
+It runs headless on the runner, uses one public directory search per distinct
+keyword for the four Claude views, and does not use an interactive Dot browser,
+a signed-in user, or a token for the public directory. Its output is limited
+to verified daily ranking observations. Access challenges and rate limits
+are not bypassed; missing measurements do not become negative ranks.
+
+The job is disabled unless the repository variable
+`CLAUDE_RANKINGS_SCHEDULE_ENABLED` is set to `true`. Do not enable until
+the public catalog permits the unattended runner and a representative
+read-only search has been verified there. Turn off the old Claude collector
+at cutover to avoid duplicate searches. This does not change ChatGPT collection
+or the dashboard’s Refresh button.
