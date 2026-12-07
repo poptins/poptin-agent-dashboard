@@ -2,7 +2,7 @@
 // Refresh this file from repository issues, run state, and workflow schedules.
 window.AGENT_DATA = {
   source: "poptins/poptin-agents",
-  lastUpdated: "2026-12-07T08:09:11.117Z",
+  lastUpdated: "2026-12-07T21:53:19.607Z",
   agents: [
     {
       id: "seo",
@@ -17,6 +17,19 @@ window.AGENT_DATA = {
       cadence: "Every 4-5 days + on demand",
       priority: "High",
       activities: [
+        {
+          type: "past",
+          status: "Published",
+          taskType: "publication",
+          title: "Published Poptin article",
+          detail: "Published “How to Create Popups and Send Marketing and Transactional Emails From Lovable With Poptin” as a Poptin article.",
+          date: "2026-12-07T15:29:18Z",
+          url: "https://www.poptin.com/blog/lovable-popups-email-campaigns-transactional-emails-poptin/",
+          assetLabel: "View Poptin blog post",
+          wordpressPostId: 18432,
+          publicationTaskId: "poptin-wordpress-18432",
+          publicationSource: "poptin"
+        },
         {
           type: "past",
           status: "Published",

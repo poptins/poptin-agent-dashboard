@@ -24,6 +24,32 @@
           status: "Published",
           taskType: "publication",
           title: "Published Chatway article",
+          detail: "Published “Chatway vs Featurebase: Which Customer Support Platform Is Better in 2026?” as a Chatway article.",
+          date: "2026-12-07T12:47:37Z",
+          url: "https://chatway.app/blog/chatway-vs-featurebase",
+          assetLabel: "View Chatway blog post",
+          wordpressPostId: 7575,
+          publicationTaskId: "chatway-wordpress-7575",
+          publicationSource: "chatway"
+        },
+        {
+          type: "past",
+          status: "Published",
+          taskType: "publication",
+          title: "Published Chatway article",
+          detail: "Published “Connect Claude to Chatway with the Official Connector and Plugin” as a Chatway article.",
+          date: "2026-12-07T10:29:22Z",
+          url: "https://chatway.app/blog/official-chatway-connector-plugin-for-claude-customer-support",
+          assetLabel: "View Chatway blog post",
+          wordpressPostId: 7565,
+          publicationTaskId: "chatway-wordpress-7565",
+          publicationSource: "chatway"
+        },
+        {
+          type: "past",
+          status: "Published",
+          taskType: "publication",
+          title: "Published Chatway article",
           detail: "Published “How to Use Gemini CLI with Chatway to Analyze and Reply to Customer Conversations” as a Chatway article.",
           date: "2026-12-06T08:00:00Z",
           url: "https://chatway.app/blog/how-to-use-gemini-cli-with-chatway-for-customer-support",
@@ -2234,6 +2260,19 @@
           cadence: "Every 4-5 days + on demand",
           priority: "High",
           activities: [
+        {
+          type: "past",
+          status: "Published",
+          taskType: "publication",
+          title: "Published Prospero article",
+          detail: "Published “How to Build a Proposal Template That Moves Clients to Signature” as a Prospero article.",
+          date: "2026-12-07T10:56:53Z",
+          url: "https://goprospero.com/blog/proposal-template-moves-clients-to-signature/",
+          assetLabel: "View Prospero blog post",
+          wordpressPostId: 6315,
+          publicationTaskId: "prospero-wordpress-6315",
+          publicationSource: "prospero"
+        },
         {
           type: "past",
           status: "Published",
