@@ -1,6 +1,6 @@
 import { writeFileSync } from 'node:fs';
 import { chromium } from 'playwright';
-import { dayAt, directory, getViews, verifiedResult } from './claude-rankings.mjs';
+import { classifyRank, dayAt, directory, getViews, verifiedResult } from './claude-rankings.mjs';
 
 const views = getViews();
 const terms = [...new Set(views.flatMap(view => view.keywords))];
@@ -55,8 +55,7 @@ try {
     measured++;
     for (const view of views) {
       if (!view.keywords.includes(term)) continue;
-      const index = result.indexOf(view.path);
-      observations[view.id][term] = index < 0 ? 'outside' : index+1;
+      observations[view.id][term] = classifyRank(result,view.path);
     }
   }
 } finally { await browser.close(); }

@@ -39,6 +39,11 @@ export function verifiedResult(state, term) {
     return paths;
   } catch { return null; }
 }
+export function classifyRank(paths, targetPath) {
+  if (paths === null) return undefined;
+  const index = paths.indexOf(targetPath);
+  return index >= 0 ? index + 1 : paths.length === 50 ? 'outside' : 'absent';
+}
 export function mergeSnapshot(raw, batch, day = dayAt()) {
   const start = raw.indexOf(prefix);
   if (start < 0 || !/^(?:\/\/[^\n]*\n|\s)*$/.test(raw.slice(0,start)) || !raw.trimEnd().endsWith(';')) throw Error('Unexpected snapshot format');
@@ -49,7 +54,7 @@ export function mergeSnapshot(raw, batch, day = dayAt()) {
     const view = allowed.get(key);
     if (!view || !data[key] || !Object.entries(ranks).length) throw Error('Unexpected snapshot view');
     for (const [term,rank] of Object.entries(ranks)) {
-      if (!view.keywords.includes(term) || !(rank === 'outside' || Number.isInteger(rank) && rank >= 1 && rank <= 50)) throw Error('Unexpected rank');
+      if (!view.keywords.includes(term) || !(rank === 'outside' || rank === 'absent' || Number.isInteger(rank) && rank >= 1 && rank <= 50)) throw Error('Unexpected rank');
     }
     data[key][day] = {...data[key][day], ...ranks};
   }

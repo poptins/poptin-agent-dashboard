@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {dayAt, getViews, mergeSnapshot, prefix, verifiedResult} from '../scripts/claude-rankings.mjs';
+import {classifyRank, dayAt, getViews, mergeSnapshot, prefix, verifiedResult} from '../scripts/claude-rankings.mjs';
 
 const day = '2026-12-07';
 const connector = 'claude-poptin-directory';
@@ -44,4 +44,16 @@ test('batch preserves verified older ranks, same-day unchecked terms, and all Ch
   assert.throws(()=>mergeSnapshot(raw,{day,views:{[connector]:{'wrong term':2}}},day));
   assert.throws(()=>mergeSnapshot(raw,{day,views:{'chatgpt-poptin':{email:2}}},day));
   assert.throws(()=>mergeSnapshot(raw,batch,'2026-12-08'));
+});
+
+test('distinguishes absent from a complete short result, beyond the verified cutoff and not measured',()=>{
+  const target = '/directory/poptin-email-marketing-pop-ups';
+  assert.equal(classifyRank(null,target),undefined);
+  assert.equal(classifyRank([],target),'absent');
+  assert.equal(classifyRank(['/directory/other',target],target),2);
+  assert.equal(classifyRank(Array.from({length:49},(_,i)=>'/directory/demo-'+i),target),'absent');
+  assert.equal(classifyRank(Array.from({length:50},(_,i)=>'/directory/demo-'+i),target),'outside');
+  const raw = readFileSync(new URL('../rankings-data.js',import.meta.url),'utf8');
+  const output = mergeSnapshot(raw,{day,views:{[connector]:{'email signup form':'absent'}}},day);
+  assert.equal(JSON.parse(output.trimEnd().slice(output.indexOf(prefix)+prefix.length,-1))[connector][day]['email signup form'],'absent');
 });
