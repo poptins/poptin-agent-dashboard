@@ -2,7 +2,7 @@
 // Refresh this file from repository issues, run state, and workflow schedules.
 window.AGENT_DATA = {
   source: "poptins/poptin-agents",
-  lastUpdated: "2026-12-08T07:41:58.112Z",
+  lastUpdated: "2026-12-08T20:26:04.164Z",
   agents: [
     {
       id: "seo",
@@ -17,6 +17,45 @@ window.AGENT_DATA = {
       cadence: "Every 4-5 days + on demand",
       priority: "High",
       activities: [
+        {
+          type: "past",
+          status: "Published",
+          taskType: "publication",
+          title: "Published Poptin article",
+          detail: "Published “How to Drive More Email Signups with Poptin + Moosend Integration” as a Poptin article.",
+          date: "2026-12-08T16:48:37Z",
+          url: "https://www.poptin.com/blog/poptin-moosend-integration/",
+          assetLabel: "View Poptin blog post",
+          wordpressPostId: 6412,
+          publicationTaskId: "poptin-wordpress-6412",
+          publicationSource: "poptin"
+        },
+        {
+          type: "past",
+          status: "Published",
+          taskType: "publication",
+          title: "Published Poptin article",
+          detail: "Published “How to Create Popups and Send Marketing and Transactional Emails on Vercel” as a Poptin article.",
+          date: "2026-12-08T12:19:17Z",
+          url: "https://www.poptin.com/blog/vercel-popups-email-campaigns-transactional-emails-poptin/",
+          assetLabel: "View Poptin blog post",
+          wordpressPostId: 18452,
+          publicationTaskId: "poptin-wordpress-18452",
+          publicationSource: "poptin"
+        },
+        {
+          type: "past",
+          status: "Published",
+          taskType: "publication",
+          title: "Published Poptin article",
+          detail: "Published “Best Email Marketing Connectors and Plugins for Claude” as a Poptin article.",
+          date: "2026-12-08T07:58:17Z",
+          url: "https://www.poptin.com/blog/best-email-marketing-connectors-plugins-claude/",
+          assetLabel: "View Poptin blog post",
+          wordpressPostId: 18444,
+          publicationTaskId: "poptin-wordpress-18444",
+          publicationSource: "poptin"
+        },
         {
           type: "past",
           status: "Published",
