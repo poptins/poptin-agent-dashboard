@@ -2,7 +2,7 @@
 // Refresh this file from repository issues, run state, and workflow schedules.
 window.AGENT_DATA = {
   source: "poptins/poptin-agents",
-  lastUpdated: "2026-12-08T20:26:04.164Z",
+  lastUpdated: "2026-12-09T20:57:09.852Z",
   agents: [
     {
       id: "seo",
@@ -17,6 +17,45 @@ window.AGENT_DATA = {
       cadence: "Every 4-5 days + on demand",
       priority: "High",
       activities: [
+        {
+          type: "past",
+          status: "Published",
+          taskType: "publication",
+          title: "Published Poptin article",
+          detail: "Published “Best Email Marketing Add-ons for Shoptet” as a Poptin article.",
+          date: "2026-12-09T20:09:57Z",
+          url: "https://www.poptin.com/blog/best-email-marketing-addons-for-shoptet/",
+          assetLabel: "View Poptin blog post",
+          wordpressPostId: 18482,
+          publicationTaskId: "poptin-wordpress-18482",
+          publicationSource: "poptin"
+        },
+        {
+          type: "past",
+          status: "Published",
+          taskType: "publication",
+          title: "Published Poptin article",
+          detail: "Published “We Tried 3 Best OptiMonk Alternatives – Here’s Our In-depth Feedback” as a Poptin article.",
+          date: "2026-12-09T07:27:16Z",
+          url: "https://www.poptin.com/blog/tried-3-best-optimonk-alternatives-heres-depth-feedback/",
+          assetLabel: "View Poptin blog post",
+          wordpressPostId: 1686,
+          publicationTaskId: "poptin-wordpress-1686",
+          publicationSource: "poptin"
+        },
+        {
+          type: "past",
+          status: "Published",
+          taskType: "publication",
+          title: "Published Poptin article",
+          detail: "Published “Best Email Marketing Apps and Plugins for ChatGPT” as a Poptin article.",
+          date: "2026-12-09T06:39:34Z",
+          url: "https://www.poptin.com/blog/best-email-marketing-apps-plugins-chatgpt/",
+          assetLabel: "View Poptin blog post",
+          wordpressPostId: 18464,
+          publicationTaskId: "poptin-wordpress-18464",
+          publicationSource: "poptin"
+        },
         {
           type: "past",
           status: "Published",
