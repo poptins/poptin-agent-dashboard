@@ -1,29 +1,29 @@
 (() => {
   "use strict";
 
-  const publicSearchKeywords = ["pop up","pop ups","popup","popups","exit intent","exit pop up","email","newsletter","newsletters","spin the wheel","email pop up","email popup","email marketing","email campaign","email campaigns","email automation","email campaign builder","embedded forms","Shopify email marketing","WooCommerce email marketing","welcome email automation","email segmentation","promotional email campaigns","email signup form","email capture tool","lead generation","email A/B testing","popup generator","website popup builder","exit intent popup","lead capture popup","Shopify popup builder","WordPress popup builder","Wix popup builder","WooCommerce popups","Wix","Poptin","Popup Maker","Popup Builder","conversion rate optimization","welcome email"];
-  const poptinPluginKeywords = [...publicSearchKeywords, ...["mcp","marketing","forms","analytics"]];
   const chatwayKeywords = ["Customer support","Customer service","Live chat","WhatsApp","Facebook Messenger","Instagram","AI customer support","Helpdesk","WhatsApp Business","Shared inbox","AI chatbot","AI customer service","Chatbot","AI support agent","WhatsApp customer support","Customer support automation","WhatsApp chatbot","Instagram DMs","Email support","Omnichannel customer support","Customer service automation","Support tickets","Support ticketing system","Website live chat","Live chat widget","WhatsApp shared inbox","Instagram inbox","Facebook Messenger inbox","Shared email inbox","Customer messaging","Email","Shopify customer support","Shopify live chat","WordPress live chat","Ecommerce customer support","Help desk","Free live chat","Wix live chat","Tidio","Intercom","LiveChat","Tawk.to","Crisp","Gorgias","Zendesk","JivoChat","Smartsupp","Respond.io","Freshchat","Help Scout","Website chat","Chat widget","Team inbox","Website chatbot","Shared email","WordPress chatbot","WordPress customer support","Shopify chatbot","WordPress","Shopify","Wix","Wix chatbot","Wix customer support","Tawkto","Formilla","3CX","HubSpot","HelpCrunch","Chatra","Shopify Inbox","Reamaze","Chatty","Willdesk","BestChat","Moose","Chatway","customer support software","live chat software","customer service software","helpdesk software","customer support chatbot","instagram customer support","unified inbox","ticketing system","knowledge base"];
   const poptinPluginImportant = ["Poptin","email marketing","email campaign","email campaigns","email automation","popups","Popup Builder","pop ups","embedded forms","email signup form","email segmentation","Shopify email marketing","Shopify popup builder","exit intent popup","welcome email","lead generation"];
+  const poptinAdditional = ["pop up","popup","exit intent","exit pop up","email","newsletter","newsletters","spin the wheel","email pop up","email popup"];
+  const poptinKeywords = [...poptinPluginImportant, ...poptinAdditional];
   const chatwayImportant = ["Chatway","Customer support","Live chat","AI customer support","AI support agent","AI chatbot","Helpdesk","Shared inbox","Omnichannel customer support","Customer support automation","WhatsApp customer support","WhatsApp chatbot","Shopify customer support","Shopify live chat","Support ticketing system"];
   const connectors = [
     {
       id: "claude-poptin-directory",
-      primaryKeywordCount: 16,
+      importantKeywords: poptinPluginImportant,
       name: "Poptin - Email Marketing & Pop Ups · Claude connector",
       listing: "https://claude.ai/directory/poptin-email-marketing-pop-ups",
       keywordSource: "https://claude.ai/directory",
-      keywords: publicSearchKeywords,
+      keywords: poptinKeywords,
       source: "Public Claude Directory search, signed out, default results. These are positions for the Poptin connector, not the separate Claude plugin or Claude’s overall directory rank.",
       start: "2026-12-04",
     },
     {
       id: "chatgpt-poptin",
-      primaryKeywordCount: 16,
+      importantKeywords: poptinPluginImportant,
       name: "Poptin Email Marketing · ChatGPT plugin",
       listing: "https://chatgpt.com/plugins/plugin_asdk_app_6af4987925088191b9b1d0e197b5476c",
       keywordSource: "https://chatgpt.com/plugins",
-      keywords: publicSearchKeywords,
+      keywords: poptinKeywords,
       source: "Public ChatGPT Plugins directory search, signed out. This is the position of the exact Poptin plugin in each search, not an overall popularity ranking.",
       start: "2026-12-04",
     },
@@ -32,9 +32,9 @@
       importantKeywords: poptinPluginImportant,
       name: "Poptin · Claude plugin",
       listing: "https://claude.ai/customize/plugins/id/938c8ed8-700b-4e9a-ba09-49d3d87e8d85%40anthropic-plugin-directory",
-      keywordSource: "https://github.com/Poptin-LTD/Poptin-MCP/blob/main/plugins/claude/.claude-plugin/plugin.json",
-      keywords: poptinPluginKeywords,
-      source: "Public Claude Directory search for the exact marketplace plugin. Tracks the existing Poptin search terms plus its published plugin manifest keywords.",
+      keywordSource: "https://claude.ai/directory",
+      keywords: poptinKeywords,
+      source: "Public Claude Directory search for the exact marketplace plugin.",
       start: "2026-12-05",
     },
     {
@@ -159,7 +159,7 @@
     id("rankingsAdditional").hidden = groups[1].length === 0;
     id("rankingsPrimaryCaption").textContent = "Important keywords (" + groups[0].length + ")";
     id("rankingsAdditionalCaption").textContent = "Less important keywords (" + groups[1].length + ")";
-    let recorded = 0;
+    const coverage = new Map(days.filter(day => day >= connector.start).map(day => [day, 0]));
     const renderRow = keyword => {
       const row = element("tr", "");
       const title = element("th", keyword);
@@ -192,7 +192,7 @@
             cell.append(badge);
           }
         }
-        if (day === today && (found || outside || absent)) recorded++;
+        if (found || outside || absent) coverage.set(day, coverage.get(day) + 1);
         row.append(cell);
       }
       return row;
@@ -203,7 +203,12 @@
     id("rankingsKeywords").href = connector.keywordSource;
     id("rankingsKeywords").textContent = connector.id === "claude-poptin-directory" || connector.id === "chatgpt-poptin" ? "Search source" : "Keyword source";
     id("rankingsSource").textContent = connector.source + " Tracking window begins " + connector.start + ".";
-    id("rankingsCoverage").textContent = recorded + " of " + terms.length + " searches measured today. 50+ means not in the first 50 results; Not found means absent from the returned results; — means no observation.";
+    id("rankingsCoverage").textContent = (coverage.get(today) ?? 0) + " of " + terms.length + " searches measured today. 50+ means not in the first 50 results; Not found means absent from the returned results; — means no observation.";
+    const gaps = [...coverage].filter(([day, count]) => day !== today && count < terms.length);
+    if (gaps.length) {
+      const dates = gaps.map(([day, count]) => dayLabel.format(new Date(day + "T00:00:00Z")) + " (" + count + "/" + terms.length + ")");
+      id("rankingsCoverage").textContent += " Incomplete dates: " + dates.join(", ") + ".";
+    }
     dateInput.max = today;
     dateInput.min = connector.start > days[0] ? connector.start : days[0];
   }

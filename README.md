@@ -67,15 +67,16 @@ Interview Publishing and Monthly Product Updates are Poptin-only workflow refere
 
 ## Connector keyword rankings
 
-The **Rankings** view compares the last seven calendar dates in Asia/Jerusalem.
-It starts December 4, 2026 with the seven declared keywords in Poptin’s public
-Claude plugin manifest. The metric is the plugin’s position in signed-in Claude
-**Plugins** search for an exact query, not the overall developer-portal rank.
-A missing observation does not mean the plugin did not appear. “50+” is shown
-only when someone records that it did not appear in the checked results.
+Rankings shows the latest seven calendar dates in Asia/Jerusalem. Each row
+tracks the exact listing’s position for a specific public directory search.
+The three Poptin listings share the 26 queries shown in the approved list.
+Chatway uses its own queries. Historical observations remain in the snapshot.
 
-Manual observations live in browser local storage; no account details, private
-search results or cookies are sent to GitHub Pages. There is no automated
-collector or shared ranking history until a reliable, authorized source for the
-exact plugin is available. The public Claude Marketplace search is not used as
-a substitute for the in-app measurement.
+The Claude workflow measures current signed-out directory searches and retries
+unmeasured queries later the same day. A result is recorded only after the
+collector verifies the query and ordered result list. A past missing date stays
+missing unless a snapshot captured on that date can be recovered. The dashboard
+lists incomplete dates for the selected connector.
+
+Manual observations are stored in the current browser. Shared observations
+live in rankings-data.js.
