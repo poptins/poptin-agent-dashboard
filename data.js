@@ -2,7 +2,7 @@
 // Refresh this file from repository issues, run state, and workflow schedules.
 window.AGENT_DATA = {
   source: "poptins/poptin-agents",
-  lastUpdated: "2026-12-09T20:57:09.852Z",
+  lastUpdated: "2026-12-10T09:36:12.230Z",
   agents: [
     {
       id: "seo",
@@ -17,6 +17,45 @@ window.AGENT_DATA = {
       cadence: "Every 4-5 days + on demand",
       priority: "High",
       activities: [
+        {
+          type: "past",
+          status: "Published",
+          taskType: "publication",
+          title: "Published Poptin article",
+          detail: "Published “Best Email Marketing Apps for Grok Bot” as a Poptin article.",
+          date: "2026-12-10T08:09:45Z",
+          url: "https://www.poptin.com/blog/best-email-marketing-apps-for-grok-bot/",
+          assetLabel: "View Poptin blog post",
+          wordpressPostId: 18495,
+          publicationTaskId: "poptin-wordpress-18495",
+          publicationSource: "poptin"
+        },
+        {
+          type: "past",
+          status: "Published",
+          taskType: "publication",
+          title: "Published Poptin article",
+          detail: "Published “3 WisePops Alternatives For Better Designed Popups [Our In-depth Feedback]” as a Poptin article.",
+          date: "2026-12-10T07:45:24Z",
+          url: "https://www.poptin.com/blog/wisepops-alternatives/",
+          assetLabel: "View Poptin blog post",
+          wordpressPostId: 1761,
+          publicationTaskId: "poptin-wordpress-1761",
+          publicationSource: "poptin"
+        },
+        {
+          type: "past",
+          status: "Published",
+          taskType: "publication",
+          title: "Published Poptin article",
+          detail: "Published “Popup Signup to First Purchase: How to Build a Welcome Email Journey for New Ecommerce Subscribers” as a Poptin article.",
+          date: "2026-12-10T07:00:00Z",
+          url: "https://www.poptin.com/blog/welcome-email-sequence-after-signup/",
+          assetLabel: "View Poptin blog post",
+          wordpressPostId: 18478,
+          publicationTaskId: "poptin-wordpress-18478",
+          publicationSource: "poptin"
+        },
         {
           type: "past",
           status: "Published",
