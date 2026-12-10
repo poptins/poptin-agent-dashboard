@@ -47,13 +47,13 @@ test('new marketplace listings use exact identities and independent search obser
   };
   try {
     const pop = select('claude-poptin-marketplace');
-    assert.equal(Object.keys(pop).length, 45);
+    assert.equal(Object.keys(pop).length, 26);
     assert.equal(pop.Poptin, '#1');
-    for (const keyword of ['mcp', 'marketing', 'forms', 'analytics']) assert.equal(pop[keyword], '—');
+    for (const keyword of ['mcp', 'marketing', 'forms', 'analytics']) assert.equal(pop[keyword], undefined);
     assert.match(id('rankingsListing').href, /938c8ed8-700b-4e9a-ba09-49d3d87e8d85/);
     assert.equal(id('rankingsDate').value, '2026-12-05');
     assert.equal(d.querySelectorAll('#rankingsDays th').length, 8);
-    assert.equal(d.querySelectorAll('[data-status=before]').length, 270);
+    assert.equal(d.querySelectorAll('[data-status=before]').length, 156);
     const connector = select('claude-chatway-connector');
     assert.equal(id('rankingsListing').pathname, '/directory/chatway');
     assert.equal(connector.Chatway, '#2');
@@ -80,7 +80,7 @@ test('observed positions and an explicitly checked absence are distinct and pers
     id('rankingsForm').dispatchEvent(new w.Event('submit', { cancelable: true }));
     assert.equal(d.querySelectorAll('#rankingsRows tr')[0].lastElementChild.firstChild.nodeValue, '#8');
     assert.equal(d.querySelector('[data-status=outside]').getAttribute('aria-label'), 'Not in first 50');
-    assert.match(id('rankingsCoverage').textContent, /^2 of 41/);
+    assert.match(id('rankingsCoverage').textContent, /^2 of 26/);
     saved = w.localStorage.getItem(store);
     id('rankingsDate').value = '2026-12-03';
     id('rankingsForm').dispatchEvent(new w.Event('submit', { cancelable: true }));
@@ -88,7 +88,7 @@ test('observed positions and an explicitly checked absence are distinct and pers
   } finally { w.close(); }
   const copy = run({ saved });
   try {
-    assert.match(copy.id('rankingsCoverage').textContent, /^2 of 41/);
+    assert.match(copy.id('rankingsCoverage').textContent, /^2 of 26/);
   } finally { copy.w.close(); }
 });
 test('operations, calendar and rankings remain mutually exclusive', () => {
@@ -121,9 +121,9 @@ test('public directory snapshot is shared and blank dates are not inferred', () 
     assert.equal(Object.hasOwn(data, 'email subscriber management'), false);
     assert.equal(data['lead generation'], '#29');
     assert.equal(data['welcome email'], '#14');
-    assert.equal(Object.keys(data).length, 41);
+    assert.equal(Object.keys(data).length, 26);
     assert.equal(Object.hasOwn(data, 'Klaviyo'), false);
-    assert.match(id('rankingsCoverage').textContent, /^41 of 41/);
+    assert.match(id('rankingsCoverage').textContent, /^26 of 26/);
   } finally { w.close(); }
 });
 
@@ -136,6 +136,7 @@ test('sorting uses the latest measured day and keeps unranked and unmeasured row
   });
   const { w, d, id } = run({ saved, at: '2026-12-06T14:00:00Z' });
   try {
+    assert.ok(id('rankingsCoverage').textContent.includes('Dec 5 (3/26)'));
     const get = () => [...d.querySelectorAll('#rankingsRows th')].map(x => x.textContent);
     const set = value => {
       id('rankingsSort').value = value;
@@ -143,10 +144,10 @@ test('sorting uses the latest measured day and keeps unranked and unmeasured row
     };
     const original = get();
     set('best');
-    assert.deepEqual(get().slice(0, 4), ['pop ups', 'newsletter', 'email', 'pop up']);
+    assert.deepEqual(get().slice(0, 4), ['pop ups', 'Poptin', 'email marketing', 'email campaign']);
     assert.equal(d.querySelector('th[aria-sort=ascending]').title, day);
     set('worst');
-    assert.deepEqual(get().slice(0, 4), ['newsletter', 'pop ups', 'email', 'pop up']);
+    assert.deepEqual(get().slice(0, 4), ['pop ups', 'Poptin', 'email marketing', 'email campaign']);
     assert.equal(d.querySelector('th[aria-sort=descending]').title, day);
     set('original');
     assert.deepEqual(get(), original);
@@ -161,19 +162,19 @@ test('original and additional terms stay in separate sorted tables', () => {
     const original = id('rankingsRows');
     const additional = id('rankingsAdditionalRows');
     assert.equal(keywords(original).length, 16);
-    assert.equal(keywords(additional).length, 25);
+    assert.equal(keywords(additional).length, 10);
     assert.equal(id('rankingsAdditional').hidden, false);
     id('rankingsSort').value = 'best';
     id('rankingsSort').dispatchEvent(new w.Event('change'));
-    assert.equal(keywords(original)[0], 'exit intent');
-    assert.equal(keywords(additional)[0], 'exit intent popup');
+    assert.equal(keywords(original)[0], 'Poptin');
+    assert.equal(keywords(additional)[0], 'exit intent');
     assert.ok(!keywords(original).includes('customer reactivation emails'));
     assert.equal(d.querySelectorAll('th[aria-sort=ascending]').length, 2);
     id('rankingsConnector').value = 'claude-poptin-marketplace';
     id('rankingsConnector').dispatchEvent(new w.Event('change'));
     assert.equal(id('rankingsAdditional').hidden, false);
     assert.equal(keywords(original).length, 16);
-    assert.equal(keywords(additional).length, 29);
+    assert.equal(keywords(additional).length, 10);
   } finally { w.close(); }
 });
 
@@ -208,19 +209,19 @@ test('ChatGPT and Claude have distinct daily ranks for the same approved terms',
     id('rankingsConnector').value = 'chatgpt-poptin';
     id('rankingsConnector').dispatchEvent(new w.Event('change'));
     const data = current();
-    assert.equal(Object.keys(data).length, 41);
+    assert.equal(Object.keys(data).length, 26);
     assert.equal(data['email marketing'], '#7');
     assert.equal(data['email campaigns'], '#1');
     assert.equal(data['email campaign'], '#1');
     assert.equal(data['spin the wheel'], 'Not found');
     assert.equal(Object.hasOwn(data, 'customer reactivation emails'), false);
     assert.equal(d.querySelectorAll('#rankingsRows tr').length, 16);
-    assert.equal(d.querySelectorAll('#rankingsAdditionalRows tr').length, 25);
-    assert.match(id('rankingsCoverage').textContent, /^41 of 41/);
+    assert.equal(d.querySelectorAll('#rankingsAdditionalRows tr').length, 10);
+    assert.match(id('rankingsCoverage').textContent, /^26 of 26/);
   } finally { w.close(); }
 });
 
-test('priority tables express buyer intent without dropping terms or moving competitors up when sorted', () => {
+test('priority tables use the Poptin allowlist and keep Chatway competitors in the additional table', () => {
   const { w, id } = run();
   const rows = key => Array.from(id(key).querySelectorAll('th'), n => n.textContent);
   const select = (key) => {
@@ -231,8 +232,8 @@ test('priority tables express buyer intent without dropping terms or moving comp
     select('claude-poptin-marketplace');
     assert.ok(rows('rankingsRows').includes('email campaign'));
     assert.ok(rows('rankingsRows').includes('email segmentation'));
-    assert.ok(rows('rankingsAdditionalRows').includes('Wix'));
-    assert.equal(new Set([...rows('rankingsRows'), ...rows('rankingsAdditionalRows')]).size, 45);
+    assert.ok(!rows('rankingsAdditionalRows').includes('Wix'));
+    assert.equal(new Set([...rows('rankingsRows'), ...rows('rankingsAdditionalRows')]).size, 26);
     for (const key of ['claude-chatway-connector', 'claude-chatway-plugin', 'chatgpt-chatway']) {
       w.poptinDirectoryRankings[key]['2026-12-05'].Zendesk = 1;
       select(key);
