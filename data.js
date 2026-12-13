@@ -2,7 +2,7 @@
 // Refresh this file from repository issues, run state, and workflow schedules.
 window.AGENT_DATA = {
   source: "poptins/poptin-agents",
-  lastUpdated: "2026-12-10T09:36:12.230Z",
+  lastUpdated: "2026-12-13T02:53:57.760Z",
   agents: [
     {
       id: "seo",
@@ -17,6 +17,19 @@ window.AGENT_DATA = {
       cadence: "Every 4-5 days + on demand",
       priority: "High",
       activities: [
+        {
+          type: "past",
+          status: "Published",
+          taskType: "publication",
+          title: "Published Poptin article",
+          detail: "Published “Best Email Marketing Apps for Perplexity Computer” as a Poptin article.",
+          date: "2026-12-12T16:54:59Z",
+          url: "https://www.poptin.com/blog/best-email-marketing-apps-perplexity-computer/",
+          assetLabel: "View Poptin blog post",
+          wordpressPostId: 18500,
+          publicationTaskId: "poptin-wordpress-18500",
+          publicationSource: "poptin"
+        },
         {
           type: "past",
           status: "Published",
