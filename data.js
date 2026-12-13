@@ -2,7 +2,7 @@
 // Refresh this file from repository issues, run state, and workflow schedules.
 window.AGENT_DATA = {
   source: "poptins/poptin-agents",
-  lastUpdated: "2026-12-13T02:53:57.760Z",
+  lastUpdated: "2026-12-13T17:41:07.047Z",
   agents: [
     {
       id: "seo",
@@ -17,6 +17,45 @@ window.AGENT_DATA = {
       cadence: "Every 4-5 days + on demand",
       priority: "High",
       activities: [
+        {
+          type: "past",
+          status: "Published",
+          taskType: "publication",
+          title: "Published Poptin article",
+          detail: "Published “Best email popup apps you should try” as a Poptin article.",
+          date: "2026-12-13T14:03:52Z",
+          url: "https://www.poptin.com/blog/best-email-popup-apps/",
+          assetLabel: "View Poptin blog post",
+          wordpressPostId: 18520,
+          publicationTaskId: "poptin-wordpress-18520",
+          publicationSource: "poptin"
+        },
+        {
+          type: "past",
+          status: "Published",
+          taskType: "publication",
+          title: "Published Poptin article",
+          detail: "Published “Top Claspo Alternatives for Website Popups” as a Poptin article.",
+          date: "2026-12-13T10:55:18Z",
+          url: "https://www.poptin.com/blog/top-claspo-alternatives-for-website-popups/",
+          assetLabel: "View Poptin blog post",
+          wordpressPostId: 16571,
+          publicationTaskId: "poptin-wordpress-16571",
+          publicationSource: "poptin"
+        },
+        {
+          type: "past",
+          status: "Published",
+          taskType: "publication",
+          title: "Published Poptin article",
+          detail: "Published “Looking for the best Poptin alternative? Here’s your best guide” as a Poptin article.",
+          date: "2026-12-13T10:54:17Z",
+          url: "https://www.poptin.com/blog/poptin-alternatives/",
+          assetLabel: "View Poptin blog post",
+          wordpressPostId: 2180,
+          publicationTaskId: "poptin-wordpress-2180",
+          publicationSource: "poptin"
+        },
         {
           type: "past",
           status: "Published",
