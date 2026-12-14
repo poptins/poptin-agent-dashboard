@@ -2,7 +2,7 @@
 // Refresh this file from repository issues, run state, and workflow schedules.
 window.AGENT_DATA = {
   source: "poptins/poptin-agents",
-  lastUpdated: "2026-12-13T17:41:07.047Z",
+  lastUpdated: "2026-12-14T07:52:47.598Z",
   agents: [
     {
       id: "seo",
@@ -17,6 +17,19 @@ window.AGENT_DATA = {
       cadence: "Every 4-5 days + on demand",
       priority: "High",
       activities: [
+        {
+          type: "past",
+          status: "Published",
+          taskType: "publication",
+          title: "Published Poptin article",
+          detail: "Published “Back-in-Stock Popups and Emails: How Ecommerce Stores Can Turn Sold-Out Products Into Revenue” as a Poptin article.",
+          date: "2026-12-14T07:00:00Z",
+          url: "https://www.poptin.com/blog/back-in-stock-email-popups-ecommerce/",
+          assetLabel: "View Poptin blog post",
+          wordpressPostId: 18528,
+          publicationTaskId: "poptin-wordpress-18528",
+          publicationSource: "poptin"
+        },
         {
           type: "past",
           status: "Published",
@@ -1729,6 +1742,19 @@ window.AGENT_DATA = {
       cadence: "Weekly, Sundays at 09:00 IDT",
       priority: "Medium",
       activities: [
+        {
+          type: "past",
+          status: "Published",
+          taskType: "publication",
+          title: "Published Poptin Academy guide",
+          detail: "Published “Qualify New Leads Faster With a Practical Poptin Lead-Handoff Workflow” as a Poptin Academy guide.",
+          date: "2026-12-13T20:38:11Z",
+          url: "https://www.poptin.com/academy/guides/qualify-new-leads-faster-with-a-practical-poptin-lead-handoff-workflow/",
+          assetLabel: "View Academy guide",
+          wordpressPostId: 461700,
+          publicationTaskId: "poptin academy-wordpress-461700",
+          publicationSource: "poptin academy"
+        },
         {
           type: "past",
           status: "Published",
