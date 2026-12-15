@@ -2,7 +2,7 @@
 // Refresh this file from repository issues, run state, and workflow schedules.
 window.AGENT_DATA = {
   source: "poptins/poptin-agents",
-  lastUpdated: "2026-12-14T07:52:47.598Z",
+  lastUpdated: "2026-12-15T05:06:14.433Z",
   agents: [
     {
       id: "seo",
@@ -17,6 +17,45 @@ window.AGENT_DATA = {
       cadence: "Every 4-5 days + on demand",
       priority: "High",
       activities: [
+        {
+          type: "past",
+          status: "Published",
+          taskType: "publication",
+          title: "Published Poptin article",
+          detail: "Published “How to Write AI-Agent-Friendly Emails” as a Poptin article.",
+          date: "2026-12-14T18:13:34Z",
+          url: "https://www.poptin.com/blog/ai-agent-friendly-emails/",
+          assetLabel: "View Poptin blog post",
+          wordpressPostId: 18573,
+          publicationTaskId: "poptin-wordpress-18573",
+          publicationSource: "poptin"
+        },
+        {
+          type: "past",
+          status: "Published",
+          taskType: "publication",
+          title: "Published Poptin article",
+          detail: "Published “Spoks Alternative: Poptin vs Spoks for Popups, Forms, Email, and Shopify Growth” as a Poptin article.",
+          date: "2026-12-14T10:40:10Z",
+          url: "https://www.poptin.com/blog/spoks-alternative/",
+          assetLabel: "View Poptin blog post",
+          wordpressPostId: 18542,
+          publicationTaskId: "poptin-wordpress-18542",
+          publicationSource: "poptin"
+        },
+        {
+          type: "past",
+          status: "Published",
+          taskType: "publication",
+          title: "Published Poptin article",
+          detail: "Published “Loops Alternative: Poptin vs Loops for Lead Capture, Email Marketing, and SaaS Lifecycle Emails” as a Poptin article.",
+          date: "2026-12-14T10:40:09Z",
+          url: "https://www.poptin.com/blog/loops-alternative/",
+          assetLabel: "View Poptin blog post",
+          wordpressPostId: 18537,
+          publicationTaskId: "poptin-wordpress-18537",
+          publicationSource: "poptin"
+        },
         {
           type: "past",
           status: "Published",
