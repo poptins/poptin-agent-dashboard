@@ -24,6 +24,19 @@
           status: "Published",
           taskType: "publication",
           title: "Published Chatway article",
+          detail: "Published “Connect Perplexity to Chatway with the Official Plugin” as a Chatway article.",
+          date: "2026-12-17T05:21:37Z",
+          url: "https://chatway.app/blog/connect-perplexity-to-chatway-with-the-official-plugin",
+          assetLabel: "View Chatway blog post",
+          wordpressPostId: 7735,
+          publicationTaskId: "chatway-wordpress-7735",
+          publicationSource: "chatway"
+        },
+        {
+          type: "past",
+          status: "Published",
+          taskType: "publication",
+          title: "Published Chatway article",
           detail: "Published “How to Use GitHub Copilot in VS Code with Chatway for Customer Support” as a Chatway article.",
           date: "2026-12-15T08:00:00Z",
           url: "https://chatway.app/blog/how-to-use-github-copilot-vs-code-with-chatway-for-customer-support",
@@ -1283,6 +1296,19 @@
           cadence: "Every 4-5 days + on demand",
           priority: "High",
           activities: [
+        {
+          type: "past",
+          status: "Published",
+          taskType: "publication",
+          title: "Published Chaty article",
+          detail: "Published “Click-to-Chat Conversion Optimization: Turn Website Visitors Into Conversations” as a Chaty article.",
+          date: "2026-12-17T13:06:33Z",
+          url: "https://chaty.app/blog/click-to-chat-conversion-optimization/",
+          assetLabel: "View Chaty blog post",
+          wordpressPostId: 6255,
+          publicationTaskId: "chaty-wordpress-6255",
+          publicationSource: "chaty"
+        },
         {
           type: "past",
           status: "Published",
