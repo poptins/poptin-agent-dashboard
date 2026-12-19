@@ -2,7 +2,7 @@
 // Refresh this file from repository issues, run state, and workflow schedules.
 window.AGENT_DATA = {
   source: "poptins/poptin-agents",
-  lastUpdated: "2026-12-18T18:54:07.624Z",
+  lastUpdated: "2026-12-19T07:19:41.829Z",
   agents: [
     {
       id: "seo",
@@ -17,6 +17,19 @@ window.AGENT_DATA = {
       cadence: "Every 4-5 days + on demand",
       priority: "High",
       activities: [
+        {
+          type: "past",
+          status: "Published",
+          taskType: "publication",
+          title: "Published Poptin article",
+          detail: "Published “Popup Frequency Best Practices: How Often Should You Show Popups Without Hurting UX?” as a Poptin article.",
+          date: "2026-12-19T07:00:00Z",
+          url: "https://www.poptin.com/blog/popup-frequency-best-practices/",
+          assetLabel: "View Poptin blog post",
+          wordpressPostId: 18595,
+          publicationTaskId: "poptin-wordpress-18595",
+          publicationSource: "poptin"
+        },
         {
           type: "past",
           status: "Published",
