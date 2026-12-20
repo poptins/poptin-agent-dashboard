@@ -2,7 +2,7 @@
 // Refresh this file from repository issues, run state, and workflow schedules.
 window.AGENT_DATA = {
   source: "poptins/poptin-agents",
-  lastUpdated: "2026-12-20T09:19:26.134Z",
+  lastUpdated: "2026-12-20T11:19:29.348Z",
   agents: [
     {
       id: "seo",
@@ -17,6 +17,19 @@ window.AGENT_DATA = {
       cadence: "Every 4-5 days + on demand",
       priority: "High",
       activities: [
+        {
+          type: "past",
+          status: "Published",
+          taskType: "publication",
+          title: "Published Poptin article",
+          detail: "Published “Triggerbee Alternative: Poptin vs Triggerbee for Popups, Forms, Personalization, and Lead Capture” as a Poptin article.",
+          date: "2026-12-20T11:00:19Z",
+          url: "https://www.poptin.com/blog/triggerbee-alternative/",
+          assetLabel: "View Poptin blog post",
+          wordpressPostId: 18601,
+          publicationTaskId: "poptin-wordpress-18601",
+          publicationSource: "poptin"
+        },
         {
           type: "past",
           status: "Published",
