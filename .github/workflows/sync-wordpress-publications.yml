@@ -28,10 +28,11 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       changed: ${{ steps.changes.outputs.changed }}
-      commit_sha: ${{ steps.commit.outputs.commit_sha }}
+      stale: ${{ steps.live.outputs.stale }}
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: main
           fetch-depth: 0
 
       - uses: actions/setup-node@v4
@@ -52,7 +53,6 @@ jobs:
           fi
 
       - name: Commit synchronized publication data
-        id: commit
         shell: bash
         run: |
           if [ "${{ steps.changes.outputs.changed }}" = "true" ]; then
@@ -62,14 +62,40 @@ jobs:
             git commit -m "Sync published WordPress posts"
             git pull --rebase origin main
             git push origin HEAD:main
-            echo "commit_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
-          else
-            echo "commit_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
           fi
+
+      # The commit can succeed while its Pages deploy fails. A later no-diff
+      # run must still deploy if the published dashboard data is stale.
+      - name: Check published dashboard data after a no-change sync
+        if: steps.changes.outputs.changed == 'false'
+        id: live
+        shell: bash
+        run: |
+          tmp=$(mktemp -d)
+          trap 'rm -rf -- "$tmp"' EXIT
+          stale=false
+          for asset in data.js product-tabs.js; do
+            url="https://poptins.github.io/poptin-agent-dashboard/${asset}?sync=${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+            marker='window.AGENT_DATA = {'
+            if [ "$asset" = product-tabs.js ]; then marker='const productData = {'; fi
+            if ! curl --fail --silent --show-error --max-time 15 --output "$tmp/$asset" "$url" ||
+               ! grep -Fq "$marker" "$tmp/$asset"; then
+              echo "::warning::Could not verify live dashboard asset: $asset"
+              echo 'stale=false' >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            if ! diff --strip-trailing-cr -q "$asset" "$tmp/$asset" >/dev/null; then
+              stale=true
+            fi
+          done
+          echo "stale=$stale" >> "$GITHUB_OUTPUT"
 
   deploy:
     needs: sync
-    if: needs.sync.outputs.changed == 'true'
+    if: needs.sync.outputs.changed == 'true' || needs.sync.outputs.stale == 'true'
+    concurrency:
+      group: pages
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -77,7 +103,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ needs.sync.outputs.commit_sha }}
+          ref: main
+          persist-credentials: false
 
       - uses: actions/configure-pages@v5
         with:
