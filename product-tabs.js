@@ -24,6 +24,19 @@
           status: "Published",
           taskType: "publication",
           title: "Published Chatway article",
+          detail: "Published “Chatway vs Gladly: Which Customer Support Platform Is Better in 2026?” as a Chatway article.",
+          date: "2026-12-20T13:21:46Z",
+          url: "https://chatway.app/blog/chatway-vs-gladly",
+          assetLabel: "View Chatway blog post",
+          wordpressPostId: 7779,
+          publicationTaskId: "chatway-wordpress-7779",
+          publicationSource: "chatway"
+        },
+        {
+          type: "past",
+          status: "Published",
+          taskType: "publication",
+          title: "Published Chatway article",
           detail: "Published “How to Use Replit Agent with Chatway to Build a Customer Support Assistant” as a Chatway article.",
           date: "2026-12-20T08:00:00Z",
           url: "https://chatway.app/blog/how-to-use-replit-agent-with-chatway-for-customer-support",
@@ -2442,6 +2455,19 @@
           cadence: "Every 4-5 days + on demand",
           priority: "High",
           activities: [
+        {
+          type: "past",
+          status: "Published",
+          taskType: "publication",
+          title: "Published Prospero article",
+          detail: "Published “Prospero vs Cone: Which Proposal Software Is Better for Freelancers and Service Businesses in 2026?” as a Prospero article.",
+          date: "2026-12-20T13:46:47Z",
+          url: "https://goprospero.com/blog/prospero-vs-cone/",
+          assetLabel: "View Prospero blog post",
+          wordpressPostId: 6333,
+          publicationTaskId: "prospero-wordpress-6333",
+          publicationSource: "prospero"
+        },
         {
           type: "past",
           status: "Published",

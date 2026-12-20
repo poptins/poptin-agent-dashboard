@@ -2,7 +2,7 @@
 // Refresh this file from repository issues, run state, and workflow schedules.
 window.AGENT_DATA = {
   source: "poptins/poptin-agents",
-  lastUpdated: "2026-12-20T11:19:29.348Z",
+  lastUpdated: "2026-12-20T15:20:58.719Z",
   agents: [
     {
       id: "seo",
@@ -1807,6 +1807,19 @@ window.AGENT_DATA = {
       cadence: "Weekly, Sundays at 09:00 IDT",
       priority: "Medium",
       activities: [
+        {
+          type: "past",
+          status: "Published",
+          taskType: "publication",
+          title: "Published Poptin Academy guide",
+          detail: "Published “Send Better Emails With a Repeatable Pre-Send QA Workflow” as a Poptin Academy guide.",
+          date: "2026-12-20T13:21:50Z",
+          url: "https://www.poptin.com/academy/guides/send-better-emails-with-a-repeatable-pre-send-qa-workflow/",
+          assetLabel: "View Academy guide",
+          wordpressPostId: 461712,
+          publicationTaskId: "poptin academy-wordpress-461712",
+          publicationSource: "poptin academy"
+        },
         {
           type: "past",
           status: "Published",
