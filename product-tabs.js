@@ -24,6 +24,19 @@
           status: "Published",
           taskType: "publication",
           title: "Published Chatway article",
+          detail: "Published “Live Chat Answer Library: How to Create Trusted Responses for Faster Customer Support” as a Chatway article.",
+          date: "2026-12-23T05:05:29Z",
+          url: "https://chatway.app/blog/live-chat-answer-library-trusted-customer-support-responses",
+          assetLabel: "View Chatway blog post",
+          wordpressPostId: 7786,
+          publicationTaskId: "chatway-wordpress-7786",
+          publicationSource: "chatway"
+        },
+        {
+          type: "past",
+          status: "Published",
+          taskType: "publication",
+          title: "Published Chatway article",
           detail: "Published “How to Use Manus with Chatway to Research and Resolve Support Requests” as a Chatway article.",
           date: "2026-12-22T08:00:00Z",
           url: "https://chatway.app/blog/how-to-use-manus-with-chatway-for-customer-support",
@@ -3603,6 +3616,19 @@
           owner: "Premio Content & SEO", cadence: "Every 4-5 days + on demand", priority: "High",
           instructions: ["Analyze Premio Search Console queries, page performance, CTR, position, and content gaps before choosing a non-duplicate topic.","Research relevant Premio Help Center pages and treat them as the primary source for product setup, features, integrations, limitations, and troubleshooting.","Add natural links to verified Help Center pages when relevant, and never invent Help Center URLs or unsupported product claims.","Write an original 2,000-3,000 word SEO, GEO, and AEO article using trustworthy non-competitor sources.","Use descriptive HTML links only, remove utm_source=openai, and block raw URLs or visible Markdown links.","Choose one existing WordPress category and attach 3-6 relevant tags.","Add an answer summary, 4-6 key takeaways, and direct FAQ answers.","Audit the complete rendered article before and after publishing."],
           activities: [
+        {
+          type: "past",
+          status: "Published",
+          taskType: "publication",
+          title: "Published Premio article",
+          detail: "Published “WordPress Live Chat Escalation: Build a Backup Workflow for Unanswered Questions” as a Premio article.",
+          date: "2026-12-23T05:05:47Z",
+          url: "https://premio.io/blog/wordpress-live-chat-escalation-backup-workflow/",
+          assetLabel: "View Premio blog post",
+          wordpressPostId: 23909,
+          publicationTaskId: "premio-wordpress-23909",
+          publicationSource: "premio"
+        },
         {
           type: "past",
           status: "Published",
