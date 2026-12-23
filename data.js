@@ -2,7 +2,7 @@
 // Refresh this file from repository issues, run state, and workflow schedules.
 window.AGENT_DATA = {
   source: "poptins/poptin-agents",
-  lastUpdated: "2026-12-23T05:19:58.528Z",
+  lastUpdated: "2026-12-23T14:20:52.699Z",
   agents: [
     {
       id: "seo",
@@ -17,6 +17,19 @@ window.AGENT_DATA = {
       cadence: "Every 4-5 days + on demand",
       priority: "High",
       activities: [
+        {
+          type: "past",
+          status: "Published",
+          taskType: "publication",
+          title: "Published Poptin article",
+          detail: "Published “Reduce Cart Abandonment with October CMS Pop Ups” as a Poptin article.",
+          date: "2026-12-23T12:02:21Z",
+          url: "https://www.poptin.com/blog/reduce-cart-abandonment-with-october-cms-pop-ups/",
+          assetLabel: "View Poptin blog post",
+          wordpressPostId: 6503,
+          publicationTaskId: "poptin-wordpress-6503",
+          publicationSource: "poptin"
+        },
         {
           type: "past",
           status: "Published",
