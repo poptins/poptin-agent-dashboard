@@ -2,7 +2,7 @@
 // Refresh this file from repository issues, run state, and workflow schedules.
 window.AGENT_DATA = {
   source: "poptins/poptin-agents",
-  lastUpdated: "2026-12-24T07:20:08.080Z",
+  lastUpdated: "2026-12-25T07:20:39.484Z",
   agents: [
     {
       id: "seo",
@@ -17,6 +17,19 @@ window.AGENT_DATA = {
       cadence: "Every 4-5 days + on demand",
       priority: "High",
       activities: [
+        {
+          type: "past",
+          status: "Published",
+          taskType: "publication",
+          title: "Published Poptin article",
+          detail: "Published “Zero-Party Data Popups for Ecommerce: How to Collect Customer Preferences and Personalize Email Campaigns” as a Poptin article.",
+          date: "2026-12-25T07:00:00Z",
+          url: "https://www.poptin.com/blog/zero-party-data-popups-ecommerce/",
+          assetLabel: "View Poptin blog post",
+          wordpressPostId: 18610,
+          publicationTaskId: "poptin-wordpress-18610",
+          publicationSource: "poptin"
+        },
         {
           type: "past",
           status: "Published",
