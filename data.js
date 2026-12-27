@@ -2,7 +2,7 @@
 // Refresh this file from repository issues, run state, and workflow schedules.
 window.AGENT_DATA = {
   source: "poptins/poptin-agents",
-  lastUpdated: "2026-12-27T07:19:38.902Z",
+  lastUpdated: "2026-12-27T09:19:34.450Z",
   agents: [
     {
       id: "seo",
