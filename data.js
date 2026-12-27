@@ -2,7 +2,7 @@
 // Refresh this file from repository issues, run state, and workflow schedules.
 window.AGENT_DATA = {
   source: "poptins/poptin-agents",
-  lastUpdated: "2026-12-25T07:20:39.484Z",
+  lastUpdated: "2026-12-27T06:25:41.898Z",
   agents: [
     {
       id: "seo",
@@ -1833,6 +1833,19 @@ window.AGENT_DATA = {
       cadence: "Weekly, Sundays at 09:00 IDT",
       priority: "Medium",
       activities: [
+        {
+          type: "past",
+          status: "Published",
+          taskType: "publication",
+          title: "Published Poptin Academy guide",
+          detail: "Published “Keep Your Email Audience Clean With a Repeatable Subscriber Review Workflow” as a Poptin Academy guide.",
+          date: "2026-12-27T06:05:00Z",
+          url: "https://www.poptin.com/academy/guides/keep-your-email-audience-clean-with-a-repeatable-subscriber-review-workflow/",
+          assetLabel: "View Academy guide",
+          wordpressPostId: 461722,
+          publicationTaskId: "poptin academy-wordpress-461722",
+          publicationSource: "poptin academy"
+        },
         {
           type: "past",
           status: "Published",
