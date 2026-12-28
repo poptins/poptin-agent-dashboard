@@ -1405,6 +1405,19 @@
           status: "Published",
           taskType: "publication",
           title: "Published Chaty article",
+          detail: "Published “5 Drift Live Chat Alternatives to Improve Customer Service in 2026” as a Chaty article.",
+          date: "2026-12-28T06:54:10Z",
+          url: "https://chaty.app/blog/5-drift-live-chat-alternatives-to-boost-customer-service/",
+          assetLabel: "View Chaty blog post",
+          wordpressPostId: 2556,
+          publicationTaskId: "chaty-wordpress-2556",
+          publicationSource: "chaty"
+        },
+        {
+          type: "past",
+          status: "Published",
+          taskType: "publication",
+          title: "Published Chaty article",
           detail: "Published “Click-to-Chat Website Engagement: How to Create More Conversations and Qualified Leads” as a Chaty article.",
           date: "2026-12-27T06:26:18Z",
           url: "https://chaty.app/blog/click-to-chat-website-engagement-more-conversations-qualified-leads/",
@@ -2546,6 +2559,19 @@
           cadence: "Every 4-5 days + on demand",
           priority: "High",
           activities: [
+        {
+          type: "past",
+          status: "Published",
+          taskType: "publication",
+          title: "Published Prospero article",
+          detail: "Published “How to Build a Proposal Workflow That Wins More Clients” as a Prospero article.",
+          date: "2026-12-28T06:38:04Z",
+          url: "https://goprospero.com/blog/build-proposal-workflow-wins-more-clients/",
+          assetLabel: "View Prospero blog post",
+          wordpressPostId: 6343,
+          publicationTaskId: "prospero-wordpress-6343",
+          publicationSource: "prospero"
+        },
         {
           type: "past",
           status: "Published",

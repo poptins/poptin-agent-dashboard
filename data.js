@@ -2,7 +2,7 @@
 // Refresh this file from repository issues, run state, and workflow schedules.
 window.AGENT_DATA = {
   source: "poptins/poptin-agents",
-  lastUpdated: "2026-12-28T05:22:00.487Z",
+  lastUpdated: "2026-12-28T07:22:40.295Z",
   agents: [
     {
       id: "seo",
@@ -17,6 +17,19 @@ window.AGENT_DATA = {
       cadence: "Every 4-5 days + on demand",
       priority: "High",
       activities: [
+        {
+          type: "past",
+          status: "Published",
+          taskType: "publication",
+          title: "Published Poptin article",
+          detail: "Published “How to Create Smart SmartrMail Popups to Grow Your Email List” as a Poptin article.",
+          date: "2026-12-28T04:43:59Z",
+          url: "https://www.poptin.com/blog/create-smart-popups-boost-smartrmail-email-list/",
+          assetLabel: "View Poptin blog post",
+          wordpressPostId: 6953,
+          publicationTaskId: "poptin-wordpress-6953",
+          publicationSource: "poptin"
+        },
         {
           type: "past",
           status: "Published",
