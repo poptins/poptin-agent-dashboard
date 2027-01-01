@@ -2,7 +2,7 @@
 // Refresh this file from repository issues, run state, and workflow schedules.
 window.AGENT_DATA = {
   source: "poptins/poptin-agents",
-  lastUpdated: "2026-12-30T07:20:33.595Z",
+  lastUpdated: "2027-01-01T08:22:33.883Z",
   agents: [
     {
       id: "seo",
@@ -17,6 +17,19 @@ window.AGENT_DATA = {
       cadence: "Every 4-5 days + on demand",
       priority: "High",
       activities: [
+        {
+          type: "past",
+          status: "Published",
+          taskType: "publication",
+          title: "Published Poptin article",
+          detail: "Published “What’s New in Poptin: December 2026 Product Updates” as a Poptin article.",
+          date: "2027-01-01T07:27:30Z",
+          url: "https://www.poptin.com/blog/poptin-product-updates-december-2026/",
+          assetLabel: "View Poptin blog post",
+          wordpressPostId: 18626,
+          publicationTaskId: "poptin-wordpress-18626",
+          publicationSource: "poptin"
+        },
         {
           type: "past",
           status: "Published",
